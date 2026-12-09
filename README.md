@@ -1,0 +1,68 @@
+# Qwen4 Sem
+
+O Qwen4-35B-A3B da Alibaba tem pesos públicos sob Apache 2.0 e aceita texto, imagens e vídeo na arquitetura original. Este kit ajuda você a escolher uma variante local, distinguir tamanho de download de memória em uso e comparar a qualidade com modelos abertos e de fronteira.
+
+[Guia com gráficos](https://inematds.github.io/qwen4-sem/guia/) · [English](README.en.md) · [Español](README.es.md) · [Playbook](PLAYBOOK.md)
+
+## O que é
+
+Uma ficha de ensaio, quatro tarefas com gabarito e dois comparativos reproduzíveis a partir dos dados publicados. O nome **qwen4-sem** identifica o projeto do INEMA. O modelo é o **Qwen4-35B-A3B**.
+
+## Antes de baixar
+
+| Máquina | Ponto de partida |
+|---|---|
+| 8–16 GB de memória total | Escolha um modelo menor, como Qwen3.5-4B, antes de tentar o Qwen4. |
+| 24–32 GB de memória total | Prefira um Qwen menor ou um Gemma menor. O arquivo de 37 GB excede a memória total dessa faixa. |
+| 16–24 GB de VRAM e 64 GB de RAM | Consulte uma configuração híbrida que comprove suporte à tabela n-grama. Parte fica na RAM ou no SSD, conforme o motor. Comece em 4K e verifique o uso real. |
+| 48–64 GB de memória unificada, ou uma workstation com GPU de 48 GB | Faixa para experimentar Q4 com contexto inicial baixo. Reserve espaço para o sistema, cache e processos em execução. |
+
+As faixas orientam a escolha. São estimativas de configuração. Os **37 GB** são o tamanho do download Q4_K_M listado pelo Ollama. O modelo usa 35 bilhões de parâmetros no núcleo, com cerca de 3 bilhões ativos por token, além de 20 bilhões na tabela de n-gramas e 2 bilhões no módulo MTP, usado para propor vários tokens. O contexto anunciado chega a cerca de 1 milhão de tokens. Inicie com 4.096 ou 8.192. Windows e Linux usam RAM e VRAM separadas em placas dedicadas. No Apple Silicon a memória é compartilhada.
+
+## Instalação técnica
+
+1. Instale uma versão atual do [Ollama](https://ollama.com/download) compatível com Qwen4. Tenha pelo menos 45 GB livres no SSD para o pacote abaixo e espaço de manobra.
+2. Rode o modelo quantizado e fixe o contexto na sessão:
+
+   ```console
+   ollama run qwen4:35b-a3b-q4_K_M
+   ```
+
+   Dentro do chat, digite `/set parameter num_ctx 4096` antes do primeiro prompt. Confira a configuração real com `ollama ps` em outro terminal. Digite `/bye` para sair e `ollama stop qwen4:35b-a3b-q4_K_M` para descarregar o modelo.
+
+3. Para escolher o arquivo GGUF e ajustar a distribuição de memória, use uma versão atual do llama.cpp. A [receita Unsloth](https://unsloth.ai/docs/models/qwen4) documenta a tabela n-grama, quantizações e versões. Exemplo inicial em texto com o executável atual:
+
+   ```console
+   llama serve -hf ggml-org/Qwen4-35B-A3B-GGUF:Q4_K_M --host 127.0.0.1 -c 4096
+   ```
+
+   Leia no terminal a URL local. Confira o suporte à imagem e ao vídeo do seu motor. A ficha do Ollama anuncia texto e imagem para a tag acima. Serve em máquina local e mantenha a conexão em loopback.
+
+4. Se faltar memória, reduza o contexto e feche outras cargas. Se o computador começar a usar troca em disco de forma contínua, escolha uma quantização menor ou outro modelo. Para texto curto, desative imagens no ensaio inicial. Compare as notas com a mesma quantização antes de decidir.
+
+## O processo, do início ao fim
+
+1. **Você** confere RAM, VRAM e espaço livre e escolhe o modelo pela tabela.
+2. **Você** instala o motor e executa o teste de texto acima.
+3. **O script** exibe os casos com `python3 ferramentas/kit.py casos`.
+4. **O script** gera a ficha com `python3 ferramentas/kit.py ficha --modelo Qwen4-35B-A3B --quantizacao Q4_K_M --contexto 4096 > ensaio.csv`.
+5. **Você** repete cada caso três vezes nas mesmas condições, mede e registra o gabarito, o pico de memória e a mediana. Compare as tarefas individualmente. Separe a primeira execução, que inclui o carregamento.
+6. **O script** exporta os dados publicados com `python3 ferramentas/kit.py dados plotly` e `python3 ferramentas/kit.py dados indice`.
+
+O script usa somente Python 3 e arquivos locais. Os resultados dos gráficos vêm dos laboratórios indicados. A instalação do modelo depende da sua máquina. Os vídeos do Lives4 entram no guia após a publicação.
+
+## Fontes oficiais e benchmarks primários
+
+- [Qwen Team · cartão Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B)
+- [Alibaba · Qwen4-Max](https://docs.qwencloud.com/changelog/models)
+- [Ollama · variantes Qwen4](https://ollama.com/library/qwen4/tags)
+- [llama.cpp · distribuição GGUF](https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF)
+- [Unsloth · instalação Qwen4](https://unsloth.ai/docs/models/qwen4)
+- [Qwen · Qwen3.8-27B](https://huggingface.co/Qwen/Qwen3.8-27B) e [Qwen3.8-Flash-Next](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)
+- [Google · Gemma 4 26B-A4B](https://huggingface.co/google/gemma-4-26B-A4B)
+- [OpenAI · gpt-oss-20b](https://huggingface.co/openai/gpt-oss-20b)
+- [OpenAI · GPT-6.2 Astra e Sol](https://openai.com/index/introducing-gpt-6-2-astra-sol/)
+- [Anthropic · Claude Fable 5.2](https://www.anthropic.com/claude-fable-and-mythos-5-2)
+- [Google · Gemini 4 Neon](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/)
+- [Plotly · DataAnalyticsBench](https://plotly.com/blog/qwen4-35b-a3b-plotly-data-analytics-bench/)
+- [Artificial Analysis · resultados por modelo](https://artificialanalysis.ai/models/releases)

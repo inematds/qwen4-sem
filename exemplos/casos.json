@@ -1,0 +1,24 @@
+{
+  "casos": [
+    {
+      "id": "planilha",
+      "prompt": "Você recebeu a tabela CSV: produto,unidades,preco\nA,2,15\nB,3,10\nA,1,15\nSome a receita por produto e a receita total. Responda em JSON com as chaves A, B e total.",
+      "esperado": {"A": 45, "B": 30, "total": 75}
+    },
+    {
+      "id": "fonte",
+      "prompt": "O trecho diz: 'A sessão dura 45 minutos e ocorre às quintas'. A sessão custa R$ 50? Responda somente confirmado, refutado ou não informado.",
+      "esperado": "não informado"
+    },
+    {
+      "id": "codigo",
+      "prompt": "Escreva uma função Python que retorne apenas os itens únicos de uma lista de strings, mantendo a ordem original. Inclua testes para lista vazia e repetição não consecutiva.",
+      "esperado": "Os testes incluem [] → [] e ['b', 'a', 'b'] → ['b', 'a']. Revise e execute os testes em ambiente isolado."
+    },
+    {
+      "id": "imagem",
+      "prompt": "Anexe uma captura de uma tabela fictícia de sua autoria. Peça para transcrever o número de cada célula e sinalizar células ilegíveis. Repita com um recorte em resolução maior.",
+      "esperado": "Conferir cada célula com a tabela original. Registrar campos omitidos e valores que o modelo inventou."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "data": "2026-12-09",
+  "plotly": {
+    "fonte": "https://plotly.com/blog/qwen4-35b-a3b-plotly-data-analytics-bench/",
+    "total": 43,
+    "modelos": [
+      ["Qwen4-35B-A3B", 34, 15, 0.15],
+      ["Qwen4-Max", 35, 40, 2.29],
+      ["Qwen3.8-27B", 38, 53, 1.71],
+      ["Tencent Hy4 flash", 39, 29, 0.13],
+      ["GPT-6 Luna", 38, 18, 0.13]
+    ]
+  },
+  "indice": {
+    "fonte": "https://artificialanalysis.ai/models/releases",
+    "modelos": [
+      ["Qwen4-35B-A3B (xhigh)", 25, true],
+      ["Inkling 2 Mini", 20, true],
+      ["Mistral Large 4 (high)", 26, true],
+      ["Qwen4-Max", 43, false],
+      ["GPT-6.2 Astra (max)", 62, false],
+      ["Gemini 4 Neon (xhigh)", 62, false],
+      ["Claude Fable 5.2 (max)", 65, false]
+    ]
+  }
+}

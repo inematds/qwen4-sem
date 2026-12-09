@@ -1,0 +1,115 @@
+{
+  "titulo": "Qwen4 on your machine",
+  "batidas": [
+    "Qwen4 runs locally.",
+    "See if it fits.",
+    "Compare before you switch."
+  ],
+  "lead": "The new Qwen4 has publicly available weights. See how much space it takes up, start with a short context, and compare its quality with earlier versions, open models, and frontier AI services.",
+  "nav": [
+    "Hardware",
+    "Comparisons",
+    "Videos",
+    "Sources"
+  ],
+  "cta": [
+    "Choose my setup",
+    "See the comparisons"
+  ],
+  "resumo": [
+    "In one sentence",
+    "From download to your first test",
+    "Qwen4-35B-A3B can run on your machine without sending prompts to an AI service when you use a local inference engine. The kit includes an installation guide, four test tasks, and charts based on published data."
+  ],
+  "passos": [
+    "How it works",
+    "Test in three steps",
+    "Check your hardware",
+    "Note your RAM, GPU memory, and SSD space. On a computer with shared memory, the system and the model draw from the same pool.",
+    "Use a short context",
+    "The context window is how much text the model can keep track of in each session. Start with 4,096 tokens, using short chunks of text, and increase the limit if you have memory to spare.",
+    "Compare using real tasks",
+    "Run the same four test cases on each model. Record the score, memory usage, and time to the first response."
+  ],
+  "maquina": [
+    "Before you install",
+    "Which setup makes sense?",
+    "Select your memory configuration to see where to start. These ranges are approximate and depend on the inference engine, compression, and conversation length.",
+    "8–16 GB total",
+    "24–32 GB total",
+    "64 GB of RAM + a GPU with 16–24 GB",
+    "48–64 GB of unified memory",
+    "Start with a smaller model, such as Qwen3.5-4B.",
+    "Choose a smaller model. The Qwen4 Q4 download is about 37 GB.",
+    "Explore the hybrid setup in llama.cpp. Depending on the engine, the shard table can be stored in RAM or on the SSD. Start at 4K and measure performance.",
+    "Try the Q4 variant with a short initial context and some memory to spare for the system. Check memory pressure."
+  ],
+  "questoes": [
+    "Key questions",
+    "What do 3B, 35B, and 37 GB measure?",
+    "The 3B active parameters per token are the portion of the core used at each step. The core has 35B parameters in total. The architecture also includes a 20B-parameter table that looks up word sequences and a 2B-parameter prediction module. The Q4_K_M package in Ollama is 37 GB. Memory usage includes the weights, the context cache, and the inference engine.",
+    "Open weights and community variants",
+    "The Apache 2.0 license lets you download and adapt the official weights. Some third-party versions change when the model refuses requests. Those modifications come from different sources and can vary in quality. The installation guide uses a compressed version of the official model."
+  ],
+  "pratica": [
+    "Hands-on",
+    "Run your first test",
+    "Ollama is the simplest way to get started with text and images. To choose the model's compression and how it is split between the CPU and GPU, try llama.cpp. The README lists the commands, the playbook explains how to collect results, and the kit includes a worksheet.",
+    "Copy the first prompt",
+    "Copied",
+    "Copy the text manually",
+    "Technical setup",
+    "Set up the test (playbook)",
+    "Download the kit"
+  ],
+  "video": [
+    "Videos",
+    "Qwen4 on Lives4",
+    "The Lives4 widescreen edition and Short are in production. This section will link to each video after publication."
+  ],
+  "medido": [
+    "Benchmark results",
+    "Qwen4 leads on one metric and trails on another",
+    "Plotly · correct results across 43 data analysis tasks",
+    "The open-weight variant scored 34 out of 43 on the hosted service. The previous version, Qwen3.8-27B, scored 38 with a median time of 53 s, compared with 15 s for Qwen4. Plotly observed a difference of up to three correct results across repeat runs. The costs and times apply to the service used in this test.",
+    "Artificial Analysis · Intelligence Index",
+    "The index combines several evaluations and uses its own scoring scale. Effort settings appear in the model names where reported. The comparison covers open-weight models and proprietary services. Accessed December 9, 2026.",
+    "Model",
+    "Correct",
+    "Median",
+    "Run",
+    "Open weights",
+    "Hosted",
+    "Results and methodology"
+  ],
+  "familia": [
+    "Versions and alternatives",
+    "Choose based on your work and hardware",
+    "Qwen3.6-35B-A3B",
+    "Previous generation with 35B total parameters and 3B active parameters. Use it as a memory baseline when evaluating the impact of Qwen4's additional table.",
+    "Qwen3.8-27B",
+    "A dense 27B model. It was more accurate than Qwen4 in Plotly's data analysis test. Compare them using the same set of tasks.",
+    "Qwen3.8-Flash-Next",
+    "An open preview of the Qwen4 family architecture. It's an option for machines with more memory.",
+    "Qwen4-Max",
+    "Alibaba's flagship hosted model. The local Qwen4 is a different variant with publicly available weights.",
+    "Gemma 4 26B-A4B and gpt-oss-20b",
+    "Two alternatives with publicly available weights. Gemma supports vision and text. gpt-oss-20b supports text and reasoning.",
+    "GPT-6.2 Astra, Claude Fable 5.2, and Gemini 4 Neon",
+    "Frontier models available as hosted services. Compare their quality using equivalent test cases and consider whether you need local processing."
+  ],
+  "faq": [
+    "Frequently asked questions",
+    "Can my computer handle a million tokens?",
+    "The advertised context window is what the architecture supports. Practical capacity depends on memory, the version of the inference engine, caching, and latency.",
+    "Does installation require internet access?",
+    "Download the inference engine and weights first. Then you can test offline with any web integrations disabled.",
+    "Was the model benchmarked on this machine?",
+    "You can verify the worksheet and export tool without the model. The charts report external results, and the hardware table helps you run your own test."
+  ],
+  "fontes": [
+    "Official sources and methodology",
+    "Model cards, distribution, and original results"
+  ],
+  "fecho": "What task would you use to compare Qwen4 before switching models? The kit is available free online at INEMA.CLUB."
+}

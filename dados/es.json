@@ -1,0 +1,115 @@
+{
+  "titulo": "Qwen4 en tu equipo",
+  "batidas": [
+    "Qwen4 se ejecuta en local.",
+    "Comprueba si cabe en tu equipo.",
+    "Compara antes de cambiar."
+  ],
+  "lead": "El nuevo Qwen4 tiene pesos públicos. Comprueba cuánto ocupa, empieza con un contexto corto y compara su calidad con la de versiones anteriores, modelos abiertos y servicios de frontera.",
+  "nav": [
+    "Equipo",
+    "Comparativas",
+    "Vídeos",
+    "Fuentes"
+  ],
+  "cta": [
+    "Elegir mi configuración",
+    "Ver las comparativas"
+  ],
+  "resumo": [
+    "En una frase",
+    "De la descarga a la primera prueba",
+    "Qwen4-35B-A3B puede ejecutarse en tu equipo sin enviar los prompts a un servicio de IA si usas un motor local. El kit incluye una guía de instalación, cuatro tareas de prueba y gráficos con datos publicados."
+  ],
+  "passos": [
+    "Cómo funciona",
+    "Haz la prueba en tres pasos",
+    "Revisa tu hardware",
+    "Anota la RAM, la memoria de la GPU y el espacio en el SSD. Un equipo con memoria compartida usa el mismo espacio para el sistema y el modelo.",
+    "Usa un contexto corto",
+    "La ventana de contexto es la cantidad de texto que el modelo conserva en cada sesión. Empieza con 4.096 tokens, pequeños fragmentos de texto, y aumenta el límite si tienes margen.",
+    "Compara con tareas reales",
+    "Ejecuta los mismos cuatro casos en cada modelo. Registra la puntuación, el uso de memoria y el tiempo hasta la primera respuesta."
+  ],
+  "maquina": [
+    "Antes de instalar",
+    "¿Qué configuración te conviene?",
+    "Elige la cantidad de memoria de tu equipo para ver por dónde empezar. Los rangos son orientativos y varían según el motor, la compresión y la longitud de la conversación.",
+    "8–16 GB en total",
+    "24–32 GB en total",
+    "64 GB de RAM + GPU de 16–24 GB",
+    "48–64 GB de memoria unificada",
+    "Empieza con un modelo más pequeño, como Qwen3.5-4B.",
+    "Elige un modelo más ligero. La descarga de Qwen4 en Q4 ocupa unos 37 GB.",
+    "Explora la configuración híbrida de llama.cpp. La tabla de fragmentos puede quedar en la RAM o en el SSD, según el motor. Empieza con 4K y mide.",
+    "Prueba la variante Q4 con un contexto inicial corto y deja espacio libre para el sistema. Comprueba la presión de memoria."
+  ],
+  "questoes": [
+    "Preguntas importantes",
+    "¿Qué miden 3B, 35B y 37 GB?",
+    "Los 3B parámetros activos por token indican cuántos parámetros del núcleo intervienen en cada paso. El núcleo tiene 35B. La arquitectura también incluye una tabla de 20B parámetros que busca secuencias de palabras y un módulo de predicción de 2B. Los 37 GB corresponden al tamaño del paquete Q4_K_M en Ollama. El uso de memoria incluye los pesos, la caché de contexto y el motor.",
+    "Pesos abiertos y variantes de la comunidad",
+    "La licencia Apache 2.0 permite descargar y adaptar los pesos oficiales. Hay versiones de terceros que modifican las respuestas de rechazo del modelo. Se trata de una modificación independiente, con su propia calidad y procedencia. La guía de instalación usa el modelo oficial en formato comprimido."
+  ],
+  "pratica": [
+    "En la práctica",
+    "Haz tu primera prueba",
+    "Ollama es la vía directa para trabajar con texto e imágenes. Para elegir la compresión del modelo y cómo repartirlo entre la CPU y la GPU, prueba llama.cpp. El README incluye los comandos, el playbook explica cómo recoger los datos y el kit incluye la ficha.",
+    "Copiar el primer prompt",
+    "Copiado",
+    "Copia el texto manualmente",
+    "Instalación técnica",
+    "Preparar la prueba (playbook)",
+    "Descargar el kit"
+  ],
+  "video": [
+    "Vídeos",
+    "Qwen4 en Lives4",
+    "La edición horizontal y el Short de Lives4 están en producción. Aquí aparecerá el enlace de cada vídeo cuando se publique."
+  ],
+  "medido": [
+    "Resultados medidos",
+    "Qwen4 gana en una métrica y pierde en otra",
+    "Plotly · aciertos en 43 tareas de análisis de datos",
+    "La variante de pesos abiertos acertó 34 de 43 tareas en el servicio alojado. La versión anterior, Qwen3.8-27B, llegó a 38, con una mediana de 53 s frente a los 15 s de Qwen4. Plotly observó una variación de hasta tres aciertos al repetir la prueba. Los costes y los tiempos corresponden al servicio usado en esa prueba.",
+    "Artificial Analysis · Intelligence Index",
+    "El índice combina distintas evaluaciones y puntúa en una escala propia. El nivel de esfuerzo figura en el nombre cuando se indica. La comparación incluye modelos de pesos abiertos y servicios propietarios. Consulta del 9 de diciembre de 2026.",
+    "Modelo",
+    "Aciertos",
+    "Mediana",
+    "Ronda",
+    "Pesos abiertos",
+    "Alojado",
+    "Resultados y metodología"
+  ],
+  "familia": [
+    "Versiones y alternativas",
+    "Elige según la tarea y el equipo",
+    "Qwen3.6-35B-A3B",
+    "Generación anterior con 35B parámetros en total y 3B activos. Sirve como referencia para comparar el uso de memoria con el de Qwen4, que incluye una tabla adicional.",
+    "Qwen3.8-27B",
+    "Modelo denso de 27B. Fue más preciso que Qwen4 en la prueba de análisis de datos de Plotly. Compara con el mismo conjunto de tareas.",
+    "Qwen3.8-Flash-Next",
+    "Versión preliminar abierta de la arquitectura de la familia Qwen4. Es una opción para equipos con más memoria.",
+    "Qwen4-Max",
+    "Modelo principal alojado por Alibaba. Qwen4 en local usa otra variante cuyos pesos están disponibles.",
+    "Gemma 4 26B-A4B y gpt-oss-20b",
+    "Dos alternativas con pesos públicos. Gemma es una opción para visión y texto. gpt-oss-20b es una opción para texto y razonamiento.",
+    "GPT-6.2 Astra, Claude Fable 5.2 y Gemini 4 Neon",
+    "Modelos de referencia de frontera que se ofrecen como servicios. Compara la calidad con casos equivalentes y valora si necesitas procesarlos en local."
+  ],
+  "faq": [
+    "Preguntas",
+    "¿Cabe un millón de tokens en mi equipo?",
+    "La ventana anunciada corresponde a la arquitectura. La capacidad efectiva depende de la memoria, la versión del motor, la caché y la latencia.",
+    "¿Hace falta internet para instalarlo?",
+    "Descarga primero el motor y los pesos. Después puedes hacer pruebas con la conexión desactivada y sin integraciones web.",
+    "¿Se hizo alguna medición con el kit en este equipo?",
+    "Puedes comprobar la herramienta de fichas y exportación sin el modelo. Los gráficos muestran resultados externos y la tabla de hardware te orienta para hacer tu propia prueba."
+  ],
+  "fontes": [
+    "Fuentes oficiales y metodología",
+    "Fichas, distribución y resultados de las fuentes primarias"
+  ],
+  "fecho": "¿En qué tarea compararías Qwen4 antes de cambiar de modelo? El kit está disponible gratis en INEMA.CLUB, directamente en internet."
+}
