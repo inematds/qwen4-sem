@@ -1,5 +1,7 @@
 # Qwen4 Sem
 
+![](guia/assets/banner-es.jpg)
+
 El Qwen4-35B-A3B de Alibaba tiene pesos públicos bajo la licencia Apache 2.0 y admite texto, imágenes y vídeo en su arquitectura original. Este kit te ayuda a elegir una variante para ejecutar en local, distinguir el tamaño de la descarga de la memoria que utiliza y comparar su calidad con la de modelos abiertos y de frontera.
 
 [Guía con gráficos](https://inematds.github.io/qwen4-sem/guia/es/) · [Português](README.md) · [English](README.en.md) · [Playbook](PLAYBOOK.md)

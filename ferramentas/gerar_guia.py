@@ -86,9 +86,11 @@ def gerar(lang):
     alternates = "".join(f'<link rel="alternate" hreflang="{l}" href="{BASE}{"" if l == "pt" else l + "/"}">' for l in ("pt", "en", "es"))
     nav = "".join(f'<a href="#{k}">{n}</a>' for k,n in zip(("maquina","medido","video","fontes"),t["nav"]))
     batidas = "".join(f"<span>{x}</span>" for x in t["batidas"])
+    banner = "assets/banner.jpg" if lang == "pt" else f"assets/banner-{lang}.jpg"
     valores = {
         "lang": lang, "titulo": t["titulo"], "lead": t["lead"], "alternates": alternates,
         "idiomas": idiomas, "nav": nav, "batidas": batidas, "cta1": t["cta"][0], "cta2": t["cta"][1],
+        "banner": prefixo + banner,
         "asset": prefixo + "assets/", "secoes": "\n".join(secoes), "fecho": t["fecho"],
     }
     destino = ROOT / "guia" / ("" if lang == "pt" else lang)

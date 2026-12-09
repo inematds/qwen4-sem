@@ -1,5 +1,7 @@
 # Qwen4 Sem
 
+![](guia/assets/banner.jpg)
+
 O Qwen4-35B-A3B da Alibaba tem pesos públicos sob Apache 2.0 e aceita texto, imagens e vídeo na arquitetura original. Este kit ajuda você a escolher uma variante local, distinguir tamanho de download de memória em uso e comparar a qualidade com modelos abertos e de fronteira.
 
 [Guia com gráficos](https://inematds.github.io/qwen4-sem/guia/) · [English](README.en.md) · [Español](README.es.md) · [Playbook](PLAYBOOK.md)
