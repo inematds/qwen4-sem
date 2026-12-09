@@ -1,5 +1,8 @@
 # Qwen4 Sem
 
+<!-- VIDEOS-LIVES4 -->
+**Vídeos do Lives4** · [Edição 16:9](https://www.youtube.com/watch?v=JJmogs5jDwo)
+<!-- /VIDEOS-LIVES4 -->
 ![](guia/assets/banner.jpg)
 
 O Qwen4-35B-A3B da Alibaba tem pesos públicos sob Apache 2.0 e aceita texto, imagens e vídeo na arquitetura original. Este kit ajuda você a escolher uma variante local, distinguir tamanho de download de memória em uso e comparar a qualidade com modelos abertos e de fronteira.
