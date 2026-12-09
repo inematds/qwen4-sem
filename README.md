@@ -1,7 +1,7 @@
 # Qwen4 Sem
 
 <!-- VIDEOS-LIVES4 -->
-**Vídeos do Lives4** · [Edição 16:9](https://www.youtube.com/watch?v=JJmogs5jDwo)
+**Vídeos do Lives4** · [Edição 16:9](https://www.youtube.com/watch?v=JJmogs5jDwo) · [Short 9:16](https://www.youtube.com/watch?v=2wg2SMrQrLo)
 <!-- /VIDEOS-LIVES4 -->
 ![](guia/assets/banner.jpg)
 

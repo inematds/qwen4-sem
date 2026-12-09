@@ -1,7 +1,7 @@
 # Qwen4 Sem
 
 <!-- VIDEOS-LIVES4 -->
-**Vídeos de Lives4** · [Edición horizontal](https://www.youtube.com/watch?v=JJmogs5jDwo)
+**Vídeos de Lives4** · [Edición horizontal](https://www.youtube.com/watch?v=JJmogs5jDwo) · [Short vertical](https://www.youtube.com/watch?v=2wg2SMrQrLo)
 <!-- /VIDEOS-LIVES4 -->
 ![](guia/assets/banner-es.jpg)
 
