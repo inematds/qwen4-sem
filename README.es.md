@@ -1,17 +1,32 @@
-# Qwen4 Sem
+# Qwen4 Sem — Mira si Qwen4 cabe en tu computadora antes de descargarlo
+
+[![¿Qwen4 en tu máquina?](guia/assets/banner-es.jpg)](https://inematds.github.io/qwen4-sem/guia/es/)
+
+**🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
 <!-- VIDEOS-LIVES4 -->
-**Vídeos de Lives4** · [Edición horizontal](https://www.youtube.com/watch?v=JJmogs5jDwo) · [Short vertical](https://www.youtube.com/watch?v=2wg2SMrQrLo)
+**Videos de Lives4 (en portugués)** · [Edición horizontal](https://www.youtube.com/watch?v=JJmogs5jDwo) · [Short vertical](https://www.youtube.com/watch?v=2wg2SMrQrLo)
 <!-- /VIDEOS-LIVES4 -->
-![](guia/assets/banner-es.jpg)
-
-El Qwen4-35B-A3B de Alibaba tiene pesos públicos bajo la licencia Apache 2.0 y admite texto, imágenes y vídeo en su arquitectura original. Este kit te ayuda a elegir una variante para ejecutar en local, distinguir el tamaño de la descarga de la memoria que utiliza y comparar su calidad con la de modelos abiertos y de frontera.
-
-[Guía con gráficos](https://inematds.github.io/qwen4-sem/guia/es/) · [Português](README.md) · [English](README.en.md) · [Playbook](PLAYBOOK.md)
 
 ## Qué es
 
-Una ficha de evaluación, cuatro tareas con respuestas de referencia y dos comparativas reproducibles a partir de los datos publicados. El nombre **qwen4-sem** identifica el proyecto de INEMA. El modelo es **Qwen4-35B-A3B**.
+**Quieres usar una IA potente en tu computadora, sin enviar tus textos afuera, y no quieres descargar 37 GB en vano.** Este kit gratuito trae tres cosas:
+
+- **la tabla de la máquina**: según la memoria de tu computadora, te dice si vale la pena probar Qwen4 o un modelo más pequeño;
+- **la prueba**: cuatro tareas con la respuesta correcta y una ficha para anotar aciertos, memoria y tiempo;
+- **las comparativas**: dos gráficos con resultados publicados de Qwen4 frente a versiones anteriores, otros modelos abiertos y servicios de pago.
+
+El kit no instala nada por sí solo: tu IA (Claude Code o Codex) lo hace cuando tú dices que sí.
+
+El Qwen4-35B-A3B de Alibaba tiene pesos públicos bajo la licencia Apache 2.0 y admite texto, imágenes y video en su arquitectura original. El nombre **qwen4-sem** identifica el proyecto de INEMA. El modelo es **Qwen4-35B-A3B**.
+
+📖 Guía de uso (presentación + paso a paso): **https://inematds.github.io/qwen4-sem/guia/es/** · [Playbook (en portugués)](PLAYBOOK.md)
+
+### Para empezar, pega este pedido en tu IA
+
+> Lee el repositorio https://github.com/inematds/qwen4-sem (el README, el PLAYBOOK.md y la carpeta ferramentas). Revisa la memoria (RAM), la memoria de la tarjeta de video y el espacio libre de mi computadora y dime, en lenguaje sencillo y según la tabla del README, si vale la pena probar Qwen4-35B-A3B o un modelo más pequeño. No instales ni cambies nada antes de mi sí. Con mi sí: instala el motor indicado, descarga el modelo con un contexto de 4096 tokens y haz una prueba corta. Después ejecuta conmigo las cuatro tareas del kit, tres veces cada una, completa la ficha con aciertos, pico de memoria y tiempo, y explícame el resultado. Al final, quita el modelo de la memoria.
+
+---
 
 ## Antes de descargar
 
@@ -45,7 +60,7 @@ Estos rangos son estimaciones que orientan la elección de la configuración. Lo
 
 4. Si te falta memoria, reduce el contexto y cierra otros procesos. Si el equipo empieza a usar de forma continua el espacio de intercambio en disco, elige una cuantización más pequeña u otro modelo. Para pruebas con textos cortos, desactiva las imágenes en la primera evaluación. Compara las puntuaciones con la misma cuantización antes de decidir.
 
-## El proceso de principio a fin
+## El proceso, de principio a fin
 
 1. **Tú** compruebas la RAM, la VRAM y el espacio libre y eliges el modelo según la tabla.
 2. **Tú** instalas el motor y ejecutas la prueba de texto anterior.

@@ -1,17 +1,32 @@
-# Qwen4 Sem
+# Qwen4 Sem — Veja se o Qwen4 cabe no seu computador antes de baixar
+
+[![Qwen4 na sua máquina?](guia/assets/banner.jpg)](https://inematds.github.io/qwen4-sem/guia/)
+
+**🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
 <!-- VIDEOS-LIVES4 -->
 **Vídeos do Lives4** · [Edição 16:9](https://www.youtube.com/watch?v=JJmogs5jDwo) · [Short 9:16](https://www.youtube.com/watch?v=2wg2SMrQrLo)
 <!-- /VIDEOS-LIVES4 -->
-![](guia/assets/banner.jpg)
-
-O Qwen4-35B-A3B da Alibaba tem pesos públicos sob Apache 2.0 e aceita texto, imagens e vídeo na arquitetura original. Este kit ajuda você a escolher uma variante local, distinguir tamanho de download de memória em uso e comparar a qualidade com modelos abertos e de fronteira.
-
-[Guia com gráficos](https://inematds.github.io/qwen4-sem/guia/) · [English](README.en.md) · [Español](README.es.md) · [Playbook](PLAYBOOK.md)
 
 ## O que é
 
-Uma ficha de ensaio, quatro tarefas com gabarito e dois comparativos reproduzíveis a partir dos dados publicados. O nome **qwen4-sem** identifica o projeto do INEMA. O modelo é o **Qwen4-35B-A3B**.
+**Você quer usar uma IA forte no seu computador, sem enviar seus textos para fora, e não quer baixar 37 GB à toa.** Este kit gratuito traz três coisas:
+
+- **a tabela da máquina**: pela memória do seu computador, diz se vale tentar o Qwen4 ou um modelo menor;
+- **o ensaio**: quatro tarefas com a resposta certa e uma ficha para anotar acerto, memória e tempo;
+- **os comparativos**: dois gráficos com resultados publicados do Qwen4 contra versões anteriores, outros modelos abertos e serviços pagos.
+
+O kit não instala nada sozinho: a sua IA (Claude Code ou Codex) faz isso com o seu sim.
+
+O Qwen4-35B-A3B da Alibaba tem pesos públicos sob Apache 2.0 e aceita texto, imagens e vídeo na arquitetura original. O nome **qwen4-sem** identifica o projeto do INEMA. O modelo é o **Qwen4-35B-A3B**.
+
+📖 Guia de uso (landing + passo a passo): **https://inematds.github.io/qwen4-sem/guia/** · [Playbook](PLAYBOOK.md)
+
+### Para começar, cole este pedido na sua IA
+
+> Leia o repositório https://github.com/inematds/qwen4-sem (o README, o PLAYBOOK.md e a pasta ferramentas). Confira a memória (RAM), a memória da placa de vídeo e o espaço livre do meu computador e me diga, em linguagem simples e pela tabela do README, se vale tentar o Qwen4-35B-A3B ou um modelo menor. Não instale nem mude nada antes do meu sim. Com o meu sim: instale o motor indicado, baixe o modelo com contexto de 4.096 tokens e faça um teste curto. Depois rode comigo as quatro tarefas do kit, três vezes cada, preencha a ficha com acerto, pico de memória e tempo, e me explique o resultado. No fim, tire o modelo da memória.
+
+---
 
 ## Antes de baixar
 

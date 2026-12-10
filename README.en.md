@@ -1,17 +1,32 @@
-# Qwen4 Sem
+# Qwen4 Sem — Check whether Qwen4 fits on your computer before you download it
+
+[![Qwen4 on your machine?](guia/assets/banner-en.jpg)](https://inematds.github.io/qwen4-sem/guia/en/)
+
+**🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
 <!-- VIDEOS-LIVES4 -->
-**Lives4 videos** · [Widescreen edition](https://www.youtube.com/watch?v=JJmogs5jDwo) · [Vertical Short](https://www.youtube.com/watch?v=2wg2SMrQrLo)
+**Lives4 videos (in Portuguese)** · [Widescreen edition](https://www.youtube.com/watch?v=JJmogs5jDwo) · [Vertical Short](https://www.youtube.com/watch?v=2wg2SMrQrLo)
 <!-- /VIDEOS-LIVES4 -->
-![](guia/assets/banner-en.jpg)
 
-Alibaba’s Qwen4-35B-A3B has publicly available weights under Apache 2.0. Its original architecture supports text, images, and video. This kit helps you choose a variant to run locally, distinguish download size from memory usage, and compare its quality with open and frontier models.
+## What it is
 
-[Guide with charts](https://inematds.github.io/qwen4-sem/guia/en/) · [Português](README.md) · [Español](README.es.md) · [Playbook](PLAYBOOK.md)
+**You want to use a strong AI on your own computer, without sending your texts anywhere, and you don't want to download 37 GB for nothing.** This free kit brings three things:
 
-## What’s included
+- **the machine table**: based on your computer's memory, it tells you whether Qwen4 is worth a try or a smaller model fits better;
+- **the test run**: four tasks with the right answer and a worksheet to record accuracy, memory and time;
+- **the comparisons**: two charts with published results of Qwen4 against earlier versions, other open models and paid services.
 
-A test worksheet, four tasks with answer keys, and two comparisons you can reproduce from the published data. **qwen4-sem** is the name of the INEMA project. The model is **Qwen4-35B-A3B**.
+The kit installs nothing on its own: your AI (Claude Code or Codex) does that once you say yes.
+
+Alibaba's Qwen4-35B-A3B has publicly available weights under Apache 2.0, and its original architecture supports text, images and video. **qwen4-sem** is the name of the INEMA project. The model is **Qwen4-35B-A3B**.
+
+📖 User guide (landing + step by step): **https://inematds.github.io/qwen4-sem/guia/en/** · [Playbook (in Portuguese)](PLAYBOOK.md)
+
+### To get started, paste this request into your AI
+
+> Read the repository https://github.com/inematds/qwen4-sem (the README, PLAYBOOK.md and the ferramentas folder). Check my computer's memory (RAM), graphics card memory and free disk space, and tell me in plain language, using the README table, whether Qwen4-35B-A3B is worth trying or a smaller model is better. Do not install or change anything before I say yes. Once I say yes: install the recommended engine, download the model with a 4,096-token context and run a short test. Then run the kit's four tasks with me, three times each, fill in the worksheet with accuracy, peak memory and time, and explain the result. At the end, unload the model from memory.
+
+---
 
 ## Before you download
 
@@ -24,7 +39,7 @@ A test worksheet, four tasks with answer keys, and two comparisons you can repro
 
 These ranges are estimates to help you choose a setup. The **37 GB** figure is the download size Ollama lists for Q4_K_M. The model has 35 billion parameters in its core, with about 3 billion active per token. It also has 20 billion parameters in the n-gram table and 2 billion in the MTP module, which proposes multiple tokens. The advertised context window is about 1 million tokens. Start with 4,096 or 8,192. On Windows and Linux, dedicated GPUs have VRAM separate from system RAM. Apple Silicon uses shared memory.
 
-## Technical setup
+## Technical installation
 
 1. Install a current version of [Ollama](https://ollama.com/download) that supports Qwen4. Keep at least 45 GB free on your SSD for the package below and some extra working space.
 2. Run the quantized model and set the context size for the session.
@@ -45,7 +60,7 @@ These ranges are estimates to help you choose a setup. The **37 GB** figure is t
 
 4. If you run low on memory, reduce the context size and close other workloads. If your computer starts swapping to disk continuously, choose a smaller quantization or a different model. For short text tasks, disable images in the initial test. Compare scores using the same quantization before deciding.
 
-## The process from start to finish
+## The process, from start to finish
 
 1. **You** check RAM, VRAM, and free disk space, then use the table to choose a model.
 2. **You** install the runtime and run the text test above.

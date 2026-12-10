@@ -1,105 +1,723 @@
-<!doctype html>
+<!DOCTYPE html>
+<!--
+  English guide to the "Qwen4 Sem" kit (Qwen4-35B-A3B on your computer). Versions: en/ and es/.
+  Guide template v2 (based on inematds/confere-link). Sources: the kit's README, PLAYBOOK, dados/comparativos.json and exemplos/casos.json.
+-->
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Qwen4 on your machine · INEMA.CLUB</title>
-<meta name="description" content="The new Qwen4 has publicly available weights. See how much space it takes up, start with a short context, and compare its quality with earlier versions, open models, and frontier AI services.">
-<meta name="theme-color" content="#0c0c10">
-<link rel="alternate" hreflang="pt" href="https://inematds.github.io/qwen4-sem/guia/"><link rel="alternate" hreflang="en" href="https://inematds.github.io/qwen4-sem/guia/en/"><link rel="alternate" hreflang="es" href="https://inematds.github.io/qwen4-sem/guia/es/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qwen4 Sem — See if Qwen4 fits on your computer before you download</title>
+<meta name="description" content="A free INEMA kit. Qwen4-35B-A3B has open weights and runs on your computer. See how much memory it needs, how to get started, and how it compares with other models before you download 37 GB.">
+<meta property="og:title" content="Qwen4 on your computer: see if it fits before you download">
+<meta property="og:description" content="You want AI on your computer. Qwen4 is a 37 GB download. Get the kit free at inema.club, right on the internet.">
+<meta property="og:image" content="https://inematds.github.io/qwen4-sem/guia/assets/banner-en.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/qwen4-sem/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/qwen4-sem/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/qwen4-sem/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0c0c10;--painel:#15151b;--fg:#f8f6ef;--muted:#b9b8c4;--line:#363640;--ambar:#facc15;--azul:#7dd3fc}
-*{box-sizing:border-box}
-body{background:var(--bg);color:var(--fg);margin:0;font:1rem/1.6 system-ui,sans-serif}
-a{color:var(--azul);text-underline-offset:.2em} a:hover{text-decoration:none}
-:focus-visible{outline:3px solid var(--azul);outline-offset:4px}
-.wrap{max-width:1120px;margin:auto;padding-inline:24px}
-nav{border-bottom:1px solid var(--line);font-size:.92rem}
-nav .wrap,.menu,.idiomas,.acoes,.opcoes{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px}
-nav .wrap{justify-content:space-between;padding-block:15px}
-nav a{text-decoration:none}.marca{font-weight:800}.idiomas a{color:var(--muted)}.idiomas [aria-current]{color:var(--ambar)}
-.hero{padding-block:60px}
-.hero .wrap{display:grid;grid-template-columns:1.08fr .92fr;align-items:start;gap:26px}
-h1,h2,h3{line-height:1.13;letter-spacing:-.035em;margin:0;overflow-wrap:anywhere}
-h1{font-size:clamp(2.1rem,4.35vw,4.15rem);font-weight:850}
-h1 span{display:block}h1 span:last-child{color:var(--ambar)}
-.nome{display:block;color:var(--ambar);font-weight:800;font-size:1rem;letter-spacing:.15em;margin-bottom:15px}
-.lead{max-width:55ch;color:var(--muted);font-size:1.12rem;margin-block:20px}
-.hero img,.grade{width:100%;height:auto;display:block;border-radius:16px}
-.acoes{gap:12px}.btn,.opcoes button{min-height:44px;border:1px solid var(--line);border-radius:9px;font:inherit;font-weight:700;padding:.55em 1em;cursor:pointer}
-.btn{background:var(--ambar);color:#1f1600;text-decoration:none;border-color:var(--ambar)}
-.btn.sec{background:transparent;color:var(--fg);border-color:var(--line)}
-section{padding-block:47px;border-top:1px solid var(--line)}
-.rot{margin:0 0 9px;font-size:.84rem;font-weight:850;letter-spacing:.15em;text-transform:uppercase;color:var(--ambar)}
-h2{font-size:clamp(1.85rem,4vw,3rem);margin-bottom:17px}
-h3{font-size:1.25rem;margin-bottom:8px}
-section p{max-width:75ch}ul,ol,dd{margin-block:.6em}
-.grade{margin-block:24px;max-height:300px;object-fit:cover}
-.passos{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;padding:0;list-style:none;counter-reset:passo}
-.passos li,.painel,.familia,.hw,details,pre{background:var(--painel);border:1px solid var(--line);border-radius:12px;padding:18px}
-.passos li:before{counter-increment:passo;content:counter(passo,decimal-leading-zero);color:var(--ambar);font-weight:800}
-.passos p,.familia dd{color:var(--muted);margin-bottom:0}
-.opcoes{gap:8px}.opcoes button{background:var(--painel);color:var(--fg)}.opcoes [aria-pressed=true]{border-color:var(--ambar);color:var(--ambar)}
-.familia{display:grid;grid-template-columns:minmax(180px,1fr) 2fr;gap:12px 24px}.familia dt{font-weight:750}.familia dd{margin:0}
-pre{white-space:pre-wrap;overflow-wrap:anywhere}.links{margin-top:20px}#status{padding-left:8px}
-.painel{margin-block:18px}.painel p{color:var(--muted)}
-.grafico{list-style:none;padding:0;display:grid;gap:10px}.grafico li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 8px}.grafico b{font-variant-numeric:tabular-nums}.trilho{grid-column:1/-1;background:#32323b;border-radius:5px;overflow:hidden;height:10px}.trilho i{display:block;width:var(--w);height:100%;background:var(--azul)}.destaque .trilho i{background:var(--ambar)}
-.tabela{overflow:auto;margin-block:16px}table{border-collapse:collapse;width:100%;font-size:.91rem;text-align:left}th,td{padding:.5em .75em;border-bottom:1px solid var(--line)}td{white-space:nowrap}
-details{margin-top:8px}summary{font-weight:700;cursor:pointer}.fontes{columns:2;padding-left:20px}.fontes li{break-inside:avoid;margin-bottom:.5em}
-iframe{display:block;border:0;width:100%;max-width:840px;aspect-ratio:16/9;margin-block:16px}
-footer{border-top:1px solid var(--line);padding:30px 0}footer p{margin-top:0}
-@media(max-width:700px){.wrap{padding-inline:16px}.hero{padding-block:36px}.hero .wrap,.passos,.familia{grid-template-columns:1fr}.familia{gap:5px}.familia dd{margin-bottom:8px}.menu{order:3;width:100%;gap:8px 16px}.fontes{columns:1}}
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206; --amb-t:#FACC15; --amb:#FACC15;
+    --link:#FACC15; --foco:#FACC15; --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
+    --bad:#F0918A; --badbg:#2a1214; --ok:#7CE0C6;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --amb:#a16207; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --bad:#A83426; --badbg:#fdecea; --ok:#0E6B55;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .logo{color:var(--amb-t)}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:start;padding-top:40px;padding-bottom:56px}
+  .h-top{grid-area:top}.h-bot{grid-area:bot;align-self:start}
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .nm{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(.95rem,1.7vw,1.15rem)/1.25 Sora,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.05rem,1.45vw,1.18rem);line-height:1.55;margin-top:18px;max-width:34em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35);align-self:start}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:40em}
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .mut{color:var(--mut);font-size:.97rem}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .largo img{display:block;width:100%;height:auto}
+  .largo.topo-sec{margin:0}
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+
+  /* o que é: as duas letras */
+  .gemeas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;max-width:640px}
+  .gemea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+  .gemea.f{border-color:var(--bad);background:var(--badbg)}
+  .gemea .letra{font:700 4.2rem/1.1 "JetBrains Mono",monospace}
+  .gemea .cod{font:700 1rem "JetBrains Mono",monospace;margin-top:6px}
+  .gemea .rot{font:600 .78rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+  .gemea.f .rot{color:var(--bad)}
+  .exemplo{display:inline-block;font:700 .72rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--fill);color:var(--tinta);border-radius:999px;padding:.25em .7em;margin-left:.4em;vertical-align:middle}
+
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .quem-img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+
+  /* passos */
+  .passos{margin-top:34px;display:grid;gap:16px;max-width:860px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.prog{background:var(--fill);border-color:var(--fill);color:var(--tinta)}
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+
+  /* as 3 respostas: faixa com animação à esquerda */
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:400px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .analogia{margin-top:4px}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash)}
+  .scan{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px 16px}
+  .scan .ctl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font:600 .78rem Sora,sans-serif;color:var(--mut)}
+  .scan .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora,sans-serif;cursor:pointer}
+  .scan .lbl{font:600 .72rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:10px 0 6px}
+  .letras{display:flex;flex-wrap:wrap;gap:3px}
+  .lt{position:relative;display:flex;flex-direction:column;align-items:center;min-width:26px}
+  .lt .c{display:block;width:100%;text-align:center;font:700 1.35rem/1.6 "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:6px;background:var(--card);transition:background .25s,border-color .25s,color .25s}
+  .lt .r{font:600 .62rem/1.2 Sora,sans-serif;color:var(--bad);margin-top:4px;min-height:1.6em;text-align:center;opacity:0;transition:opacity .25s;white-space:nowrap}
+  .lt.cur .c{border-color:var(--amb)}
+  .lt.ok .c{color:var(--txt)}
+  .lt.imp .c{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .lt.imp .r{opacity:1}
+  .lt.esp .c{border-color:var(--amb);border-style:dashed}
+  .lt.esp .r{opacity:1;color:var(--mut)}
+  .verdade{font:700 1.05rem "JetBrains Mono",monospace;min-height:1.6em;overflow-wrap:anywhere;opacity:0;transition:opacity .3s}
+  .veredito{margin-top:12px;border-radius:10px;padding:10px 12px;font:700 .95rem Sora,sans-serif;opacity:0;transition:opacity .3s;border:1px solid var(--line)}
+  .veredito.s{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .veredito.a{border-color:var(--amb);border-style:dashed}
+  .veredito.k{border-color:var(--ok);color:var(--ok)}
+  .scan.fim .verdade,.scan.fim .veredito{opacity:1}
+  .tabela-wrap{overflow-x:auto;margin-top:48px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;white-space:nowrap}
+
+  /* questões */
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .msgs{display:grid;gap:10px;margin-top:6px}
+  .msg{background:#1f2c33;color:#e9edef;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:.97rem;max-width:30em}
+  .msg u{color:#53bdeb;text-decoration:underline}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+
+  /* vídeos */
+  .video16{margin-top:26px;position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;max-width:860px}
+  .video16 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:16px;margin-top:26px}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+
+  /* medido */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.1rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center;margin-top:22px}
+  .tresv{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:20px;font-size:.95rem}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1";gap:28px;padding-top:34px;padding-bottom:48px}
+    .publicos{grid-template-columns:1fr}
+    .jeito-l{grid-template-columns:1fr}
+    .duas{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}
+    .cta .btn{flex:1 1 auto}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .numeros{grid-template-columns:1fr}
+    .pedido-barra .btn{width:100%}
+    .gemea .letra{font-size:3.2rem}
+    .lt{min-width:22px}
+    .lt .c{font-size:1.1rem}
+  }
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+
+  /* qwen4-sem: escolha da máquina e gráficos dos comparativos */
+  .opcoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+  .opcoes button{min-height:44px;background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:.5em 1em;font:600 .95rem Sora,sans-serif;cursor:pointer;text-align:left}
+  .opcoes button[aria-pressed="true"]{border-color:var(--fill);background:var(--fill);color:var(--tinta)}
+  .hw{margin-top:16px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--fill);border-radius:12px;padding:18px 20px;max-width:52em;font-size:1.05rem}
+  .grafico{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
+  .grafico li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 8px;font-size:.95rem}
+  .grafico b{font-variant-numeric:tabular-nums}
+  .trilho{grid-column:1/-1;background:var(--line);border-radius:5px;overflow:hidden;height:10px}
+  .trilho i{display:block;width:var(--w);height:100%;background:var(--mut)}
+  .grafico .destaque span{font-weight:700}
+  .grafico .destaque .trilho i{background:var(--fill)}
+  .fontes{columns:2;padding-left:20px;margin:12px 0 0;font-size:.93rem}
+  .fontes li{break-inside:avoid;margin-bottom:.4em}
+  .mais{margin-top:26px}
+  .mais summary{cursor:pointer;font:600 1rem Sora,sans-serif}
+  @media (max-width:640px){.fontes{columns:1}}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><a class="marca" href="https://inema.club/">INEMA.CLUB</a><div class="menu"><a href="#maquina">Hardware</a><a href="#medido">Comparisons</a><a href="#video">Videos</a><a href="#fontes">Sources</a></div><div class="idiomas"><a hreflang="pt" href="../">PT</a><a hreflang="en" href="../en/" aria-current=page>EN</a><a hreflang="es" href="../es/">ES</a></div></div></nav>
+
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="logo" href="#top">🧠 Qwen4 Sem</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Sections">
+    <a href="#maquina">Your machine</a><a href="#importantes">Key questions</a><a href="#comecar">In practice</a><a href="#video">Videos</a><a href="#prova">Measured</a>
+  </nav>
+  <span class="lang" aria-label="Language">
+    <a href="../">PT</a>
+    <a class="on" href="./" aria-current="true">EN</a>
+    <a href="../es/">ES</a>
+  </span>
+</div></div>
+
+<!-- ========== HERO ========== -->
+<header class="hero" id="top"><div class="wrap">
+  <div class="h-top">
+    <h1>
+      <span class="marcao"><span class="nm">Qwen4 Sem</span> <span class="esp">Alibaba’s open AI on your PC</span></span><span class="vh">: </span>
+      <span class="manchete"><span class="l">You want AI on your PC.</span> <span class="l">Qwen4 weighs 37 GB.</span> <span class="l"><em>Check it fits first.</em></span></span>
+    </h1>
+    <p class="lead">Qwen4 is an AI model from Alibaba that you can download and run on your computer, where your text stays with you. This kit shows whether your machine can run it, how to get started, and how it compares with other models.</p>
+  </div>
+  <figure class="f2"><img src="../assets/banner-en.jpg" alt="Banner asking whether your computer can run Qwen4" width="1400" height="788"></figure>
+  <div class="h-bot">
+    <div class="cta">
+      <a class="btn" href="#comecar">Copy the request and get started
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+      <a class="btn ghost" href="#video">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>Watch the videos</a>
+    </div>
+    <ul class="fatos">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Free and open. Your AI handles the technical setup, so you can get started without writing code.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>You need enough memory to run it. The model file is 37 GB and requires 45 GB of free disk space.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>It got 34 out of 43 tasks right in Plotly’s data analysis test.</span></li>
+    </ul>
+  </div>
+  <figure class="f1"><img src="../assets/hero.jpg" alt="A laptop beside an open desktop computer with its graphics card and memory highlighted" width="1100" height="619"></figure>
+</div></header>
+
 <main>
-<header class="hero"><div class="wrap"><div><span class="nome">QWEN4 SEM</span><h1><span>Qwen4 runs locally.</span><span>See if it fits.</span><span>Compare before you switch.</span></h1><p class="lead">The new Qwen4 has publicly available weights. See how much space it takes up, start with a short context, and compare its quality with earlier versions, open models, and frontier AI services.</p><div class="acoes"><a class="btn" href="#maquina">Choose my setup</a><a class="btn sec" href="#medido">See the comparisons</a></div></div><img src="../assets/banner-en.jpg" alt="" width="1400" height="850"></div></header>
-<section id="resumo"><div class="wrap"><p class="rot">In one sentence</p><h2>From download to your first test</h2><p>Qwen4-35B-A3B can run on your machine without sending prompts to an AI service when you use a local inference engine. The kit includes an installation guide, four test tasks, and charts based on published data.</p></div></section>
-<section id="passos"><div class="wrap"><p class="rot">How it works</p><h2>Test in three steps</h2><img class="grade" src="../assets/grade.jpg" alt=""><ol class="passos"><li><h3>Check your hardware</h3><p>Note your RAM, GPU memory, and SSD space. On a computer with shared memory, the system and the model draw from the same pool.</p></li><li><h3>Use a short context</h3><p>The context window is how much text the model can keep track of in each session. Start with 4,096 tokens, using short chunks of text, and increase the limit if you have memory to spare.</p></li><li><h3>Compare using real tasks</h3><p>Run the same four test cases on each model. Record the score, memory usage, and time to the first response.</p></li></ol></div></section>
-<section id="maquina"><div class="wrap"><p class="rot">Before you install</p><h2>Which setup makes sense?</h2><p>Select your memory configuration to see where to start. These ranges are approximate and depend on the inference engine, compression, and conversation length.</p><div class="opcoes"><button type="button" aria-pressed="true" aria-controls="hw-0" data-hw="0">8–16 GB total</button><button type="button" aria-pressed="false" aria-controls="hw-1" data-hw="1">24–32 GB total</button><button type="button" aria-pressed="false" aria-controls="hw-2" data-hw="2">64 GB of RAM + a GPU with 16–24 GB</button><button type="button" aria-pressed="false" aria-controls="hw-3" data-hw="3">48–64 GB of unified memory</button></div><p id="hw-0" class="hw" aria-live="polite">Start with a smaller model, such as Qwen3.5-4B.</p><p id="hw-1" class="hw" aria-live="polite">Choose a smaller model. The Qwen4 Q4 download is about 37 GB.</p><p id="hw-2" class="hw" aria-live="polite">Explore the hybrid setup in llama.cpp. Depending on the engine, the shard table can be stored in RAM or on the SSD. Start at 4K and measure performance.</p><p id="hw-3" class="hw" aria-live="polite">Try the Q4 variant with a short initial context and some memory to spare for the system. Check memory pressure.</p></div></section>
-<section id="questoes"><div class="wrap"><p class="rot">Key questions</p><h2>What do 3B, 35B, and 37 GB measure?</h2><p>The 3B active parameters per token are the portion of the core used at each step. The core has 35B parameters in total. The architecture also includes a 20B-parameter table that looks up word sequences and a 2B-parameter prediction module. The Q4_K_M package in Ollama is 37 GB. Memory usage includes the weights, the context cache, and the inference engine.</p><h3>Open weights and community variants</h3><p>The Apache 2.0 license lets you download and adapt the official weights. Some third-party versions change when the model refuses requests. Those modifications come from different sources and can vary in quality. The installation guide uses a compressed version of the official model.</p></div></section>
-<section id="familia"><div class="wrap"><p class="rot">Versions and alternatives</p><h2>Choose based on your work and hardware</h2><dl class="familia"><dt>Qwen3.6-35B-A3B</dt><dd>Previous generation with 35B total parameters and 3B active parameters. Use it as a memory baseline when evaluating the impact of Qwen4&#x27;s additional table.</dd><dt>Qwen3.8-27B</dt><dd>A dense 27B model. It was more accurate than Qwen4 in Plotly&#x27;s data analysis test. Compare them using the same set of tasks.</dd><dt>Qwen3.8-Flash-Next</dt><dd>An open preview of the Qwen4 family architecture. It&#x27;s an option for machines with more memory.</dd><dt>Qwen4-Max</dt><dd>Alibaba&#x27;s flagship hosted model. The local Qwen4 is a different variant with publicly available weights.</dd><dt>Gemma 4 26B-A4B and gpt-oss-20b</dt><dd>Two alternatives with publicly available weights. Gemma supports vision and text. gpt-oss-20b supports text and reasoning.</dd><dt>GPT-6.2 Astra, Claude Fable 5.2, and Gemini 4 Neon</dt><dd>Frontier models available as hosted services. Compare their quality using equivalent test cases and consider whether you need local processing.</dd></dl></div></section>
-<section id="comecar"><div class="wrap"><p class="rot">Hands-on</p><h2>Run your first test</h2><p>Ollama is the simplest way to get started with text and images. To choose the model&#x27;s compression and how it is split between the CPU and GPU, try llama.cpp. The README lists the commands, the playbook explains how to collect results, and the kit includes a worksheet.</p><pre id="prompt">Você recebeu a tabela CSV: produto,unidades,preco
-A,2,15
-B,3,10
-A,1,15
-Some a receita por produto e a receita total. Responda em JSON com as chaves A, B e total.</pre><button id="copy" class="btn" data-ok="Copied" data-error="Copy the text manually">Copy the first prompt</button><span id="status" role="status"></span><p class="links"><a href="https://github.com/inematds/qwen4-sem/blob/main/README.en.md">Technical setup</a> · <a href="https://github.com/inematds/qwen4-sem/blob/main/PLAYBOOK.md">Set up the test (playbook)</a> · <a href="https://github.com/inematds/qwen4-sem">Download the kit</a></p></div></section>
-<section id="video"><div class="wrap"><p class="rot">Videos</p><h2>Qwen4 on Lives4</h2><p>Both editions are available on Lives4.</p><!-- VIDEO:en --><!-- PUBLICADOS -->
-<h3><a href="https://www.youtube.com/watch?v=JJmogs5jDwo">Widescreen edition</a></h3><iframe src="https://www.youtube-nocookie.com/embed/JJmogs5jDwo" title="Widescreen edition" loading="lazy" allowfullscreen></iframe>
-<h3><a href="https://www.youtube.com/watch?v=2wg2SMrQrLo">Vertical Short</a></h3><iframe src="https://www.youtube-nocookie.com/embed/2wg2SMrQrLo" title="Vertical Short" loading="lazy" allowfullscreen style="width:min(360px,100%);aspect-ratio:9/16"></iframe>
-<!-- /PUBLICADOS --></div></section>
-<section id="medido"><div class="wrap"><p class="rot">Benchmark results</p><h2>Qwen4 leads on one metric and trails on another</h2><div class="painel"><h3>Plotly · correct results across 43 data analysis tasks</h3><ul class="grafico"><li class=""><span>Tencent Hy4 flash</span><b>39/43</b><div class="trilho"><i style="--w:90.70%"></i></div></li><li class=""><span>Qwen3.8-27B</span><b>38/43</b><div class="trilho"><i style="--w:88.37%"></i></div></li><li class=""><span>GPT-6 Luna</span><b>38/43</b><div class="trilho"><i style="--w:88.37%"></i></div></li><li class=""><span>Qwen4-Max</span><b>35/43</b><div class="trilho"><i style="--w:81.40%"></i></div></li><li class="destaque"><span>Qwen4-35B-A3B</span><b>34/43</b><div class="trilho"><i style="--w:79.07%"></i></div></li></ul><div class="tabela"><table><thead><tr><th>Model</th><th>Correct</th><th>Median</th><th>Run</th></tr></thead><tbody><tr><th scope="row">Qwen4-35B-A3B</th><td>34/43</td><td>15 s</td><td>US$ 0.15</td></tr><tr><th scope="row">Qwen4-Max</th><td>35/43</td><td>40 s</td><td>US$ 2.29</td></tr><tr><th scope="row">Qwen3.8-27B</th><td>38/43</td><td>53 s</td><td>US$ 1.71</td></tr><tr><th scope="row">Tencent Hy4 flash</th><td>39/43</td><td>29 s</td><td>US$ 0.13</td></tr><tr><th scope="row">GPT-6 Luna</th><td>38/43</td><td>18 s</td><td>US$ 0.13</td></tr></tbody></table></div><p>The open-weight variant scored 34 out of 43 on the hosted service. The previous version, Qwen3.8-27B, scored 38 with a median time of 53 s, compared with 15 s for Qwen4. Plotly observed a difference of up to three correct results across repeat runs. The costs and times apply to the service used in this test.</p><a href="https://plotly.com/blog/qwen4-35b-a3b-plotly-data-analytics-bench/">Results and methodology</a></div><div class="painel"><h3>Artificial Analysis · Intelligence Index</h3><ul class="grafico"><li class=""><span>Claude Fable 5.2 (max)</span><b>65</b><div class="trilho"><i style="--w:65.00%"></i></div></li><li class=""><span>GPT-6.2 Astra (max)</span><b>62</b><div class="trilho"><i style="--w:62.00%"></i></div></li><li class=""><span>Gemini 4 Neon (xhigh)</span><b>62</b><div class="trilho"><i style="--w:62.00%"></i></div></li><li class=""><span>Qwen4-Max</span><b>43</b><div class="trilho"><i style="--w:43.00%"></i></div></li><li class=""><span>Mistral Large 4 (high)</span><b>26</b><div class="trilho"><i style="--w:26.00%"></i></div></li><li class="destaque"><span>Qwen4-35B-A3B (xhigh)</span><b>25</b><div class="trilho"><i style="--w:25.00%"></i></div></li><li class=""><span>Inkling 2 Mini</span><b>20</b><div class="trilho"><i style="--w:20.00%"></i></div></li></ul><p>The index combines several evaluations and uses its own scoring scale. Effort settings appear in the model names where reported. The comparison covers open-weight models and proprietary services. Accessed December 9, 2026.</p><a href="https://artificialanalysis.ai/models/releases">Results and methodology</a></div></div></section>
-<section id="perguntas"><div class="wrap"><p class="rot">Frequently asked questions</p><h2>Can my computer handle a million tokens?</h2><details><summary>Can my computer handle a million tokens?</summary><p>The advertised context window is what the architecture supports. Practical capacity depends on memory, the version of the inference engine, caching, and latency.</p></details><details><summary>Does installation require internet access?</summary><p>Download the inference engine and weights first. Then you can test offline with any web integrations disabled.</p></details><details><summary>Was the model benchmarked on this machine?</summary><p>You can verify the worksheet and export tool without the model. The charts report external results, and the hardware table helps you run your own test.</p></details></div></section>
-<section id="fontes"><div class="wrap"><p class="rot">Official sources and methodology</p><h2>Model cards, distribution, and original results</h2><ul class="fontes"><li><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Qwen Team · cartão Qwen4-35B-A3B</a></li><li><a href="https://docs.qwencloud.com/changelog/models">Alibaba · Qwen4-Max</a></li><li><a href="https://ollama.com/library/qwen4/tags">Ollama · variantes Qwen4</a></li><li><a href="https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF">llama.cpp · distribuição GGUF</a></li><li><a href="https://unsloth.ai/docs/models/qwen4">Unsloth · instalação Qwen4</a></li><li><a href="https://huggingface.co/Qwen/Qwen3.8-27B">Qwen · Qwen3.8-27B</a></li><li><a href="https://huggingface.co/Qwen/Qwen3.8-Flash-Next">Qwen3.8-Flash-Next</a></li><li><a href="https://huggingface.co/google/gemma-4-26B-A4B">Google · Gemma 4 26B-A4B</a></li><li><a href="https://huggingface.co/openai/gpt-oss-20b">OpenAI · gpt-oss-20b</a></li><li><a href="https://openai.com/index/introducing-gpt-6-2-astra-sol/">OpenAI · GPT-6.2 Astra e Sol</a></li><li><a href="https://www.anthropic.com/claude-fable-and-mythos-5-2">Anthropic · Claude Fable 5.2</a></li><li><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/">Google · Gemini 4 Neon</a></li><li><a href="https://huggingface.co/Qwen/Qwen3.6-35B-A3B">Qwen Team · Qwen3.6-35B-A3B</a></li><li><a href="https://huggingface.co/tencent/Hy4-flash-base">Tencent · pesos Hy4 flash</a></li><li><a href="https://huggingface.co/thinkingmachines/Inkling-2-Mini">Thinking Machines · pesos Inkling 2 Mini</a></li><li><a href="https://mistral.ai/news/mistral-large-4-oss/">Mistral · lançamento dos pesos Large 4</a></li><li><a href="https://plotly.com/blog/qwen4-35b-a3b-plotly-data-analytics-bench/">Plotly · DataAnalyticsBench</a></li><li><a href="https://artificialanalysis.ai/models/releases">Artificial Analysis · resultados por modelo</a></li></ul></div></section>
+
+<!-- ========== IN ONE SENTENCE ========== -->
+<section id="resumo"><div class="wrap"><div class="col">
+  <p class="kicker">In one sentence</p>
+  <p class="frase"><strong>You want a capable AI on your computer that keeps your text private, and you want to know if it will run before you download 37 GB.</strong> This free kit gives you three things.</p>
+  <ul class="tres-j">
+    <li><b>a memory guide</b> to help you choose between Qwen4 and a smaller model based on your computer’s memory.</li>
+    <li><b>a hands-on test</b> with four tasks, the expected answers, and a results sheet for accuracy, memory use, and time.</li>
+    <li><b>two comparison charts</b> showing how Qwen4 did against earlier versions, other open models, and paid services in published tests.</li>
+  </ul>
+  <p class="mut">Your AI assistant, Claude Code or Codex, handles installation once you give it permission.</p>
+
+  <h2>What is an open-weight model?</h2>
+  <p class="sub">Weights are the values that store what the model learned. When a company publishes the weights file, anyone can download it and run the AI on their own computer using a program such as Ollama, the simplest option. Qwen4-35B-A3B has open weights under the Apache 2.0 license, which lets you download and adapt them.</p>
+  <p class="analogia"><b>Think of downloading a movie.</b> Once you have the file, you can watch it offline and keep it on your computer. It takes up disk space, and your computer needs to be able to play it.</p>
+</div></div></section>
+
+<!-- ========== WHO IT IS FOR ========== -->
+<section id="quem"><div class="wrap">
+  <p class="kicker">Who it is for</p>
+  <h2>It’s for you if…</h2>
+  <div class="publicos">
+    <article class="pub"><img class="quem-img" src="../assets/quem-privado.jpg" alt="A person types on a laptop beside some documents, with a glowing padlock over the screen" loading="lazy" width="760" height="507">
+      <h3>You want to keep your text private</h3>
+      <p>Contracts, client data, personal notes. You want AI that handles your requests right on your computer and keeps that information there.</p>
+      <p class="usa">Use <b>the memory guide</b> and <b>the hands-on test</b></p></article>
+    <article class="pub"><img class="quem-img" src="../assets/quem-entusiasta.jpg" alt="A man examines the graphics card and memory inside an open computer case" loading="lazy" width="760" height="507">
+      <h3>You already run AI on your computer</h3>
+      <p>You use Ollama or another program to run models. You want to measure how Qwen4 performs on your own machine before deciding whether to switch.</p>
+      <p class="usa">Use <b>the hands-on test</b> and <b>the results sheet</b></p></article>
+    <article class="pub"><img class="quem-img" src="../assets/quem-equipe.jpg" alt="Two people compare bar charts on a large monitor" loading="lazy" width="760" height="507">
+      <h3>You choose the model for your team</h3>
+      <p>Before rolling out a model to the team, you want to compare accuracy, time, and cost across open models and paid services.</p>
+      <p class="usa">Use <b>the comparison charts</b></p></article>
+  </div>
+</div></section>
+
+<!-- ========== HOW IT WORKS ========== -->
+<section id="passos"><div class="wrap">
+  <figure class="largo topo-sec"><img src="../assets/banner-grade-en.jpg" alt="Qwen4 checklist: check your memory, pick a version, start with short inputs, run four tasks three times each, and compare models" loading="lazy" width="1400" height="788"></figure>
+  <hr class="risco">
+  <p class="kicker">How it works</p>
+  <h2>From checking your computer to your first test in 4 steps</h2>
+  <p class="sub">You make the decisions and record the results. The AI and the program handle the technical work.</p>
+  <div class="passos">
+    <article class="passo">
+      <header><span class="n">1</span><h3>Check your computer’s memory</h3></header>
+      <div class="quem"><span class="tag">You</span><p>Check your RAM, graphics card memory, and free disk space. Use the <a href="#maquina">memory guide</a> to decide whether to try Qwen4 or a smaller model.</p></div>
+      <p class="porque"><span>Why</span>The Qwen4 file is 37 GB. If it exceeds your available memory, your computer may slow down or freeze.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">2</span><h3>The AI installs the program and the model</h3></header>
+      <div class="quem"><span class="tag ia">The AI</span><p>With your permission, Claude Code or Codex installs the program that runs the model, downloads Qwen4, and sets it up to keep only a small amount of text in memory at first.</p></div>
+      <div class="quem"><span class="tag">You</span><p>Ask a short question to see if it responds.</p></div>
+      <p class="porque"><span>Why</span>Starting with a short context of 4,096 tokens uses less memory. A token is a piece of a word. You can raise the limit later if you have memory to spare.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">3</span><h3>The program gives you the tasks and a results sheet</h3></header>
+      <div class="quem"><span class="tag prog">The program</span><p>The kit gives you four tasks and their expected answers. You’ll add up numbers in a spreadsheet, check a fact, write code, and read a table in an image. The kit also creates a sheet for recording your results.</p></div>
+      <p class="porque"><span>Why</span>Using the same tasks for every model makes the comparison fair.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">4</span><h3>Repeat and compare</h3></header>
+      <div class="quem"><span class="tag">You</span><p>Run each task three times. Record whether the answer was right, how much memory it used, and how long it took. Then do the same with another model.</p></div>
+      <p class="porque"><span>Why</span>The first run includes the time it takes to load the model. Three runs give you a better sense of what’s typical.</p>
+    </article>
+  </div>
+</div></section>
+
+<!-- ========== YOUR MACHINE ========== -->
+<section id="maquina"><div class="wrap">
+  <p class="kicker">Your machine</p>
+  <h2>What can you run with the memory you have?</h2>
+  <p class="sub">Choose how much memory your computer has. These ranges are estimates. Actual memory use depends on the program, how much the model is compressed, and the length of your conversation.</p>
+  <div class="opcoes" role="group" aria-label="Computer memory">
+    <button type="button" aria-pressed="true" aria-controls="hw-0" data-hw="0">8 to 16 GB</button>
+    <button type="button" aria-pressed="false" aria-controls="hw-1" data-hw="1">24 to 32 GB</button>
+    <button type="button" aria-pressed="false" aria-controls="hw-2" data-hw="2">64 GB + graphics card with 16 to 24 GB</button>
+    <button type="button" aria-pressed="false" aria-controls="hw-3" data-hw="3">48 to 64 GB of unified memory or a 48 GB graphics card</button>
+  </div>
+  <p id="hw-0" class="hw" aria-live="polite">Start with a smaller model such as Qwen3.5-4B before trying Qwen4.</p>
+  <p id="hw-1" class="hw" aria-live="polite" hidden>Choose a smaller Qwen or Gemma model. The 37 GB file exceeds the total memory in this range.</p>
+  <p id="hw-2" class="hw" aria-live="polite" hidden>You can try a mixed setup. Part of the model goes into graphics card memory and the rest into regular memory or onto disk, depending on the program. Keep the conversation short at first and check actual memory use.</p>
+  <p id="hw-3" class="hw" aria-live="polite" hidden>In this range, you can try the compressed version (Q4) with a short conversation to start. Leave memory for your operating system and any other programs you have open.</p>
+  <p class="analogia"><b>Separate or shared memory.</b> On Windows and Linux computers with a dedicated graphics card, the card has its own memory. On a Mac with an Apple chip, the whole computer shares one pool of memory.</p>
+
+  <h3 style="margin-top:40px;font-size:1.3rem">Other options if Qwen4 exceeds your memory or falls short on your tasks</h3>
+  <div class="tabela-wrap">
+  <table class="tabela">
+    <thead><tr><th>Model</th><th>Why consider it</th></tr></thead>
+    <tbody>
+      <tr><th>Qwen3.6-35B-A3B</th><td>The previous generation has the same core size. Use it to see how much memory Qwen4’s extra lookup table adds.</td></tr>
+      <tr><th>Qwen3.8-27B</th><td>A 27B model that got more tasks right in Plotly’s data analysis test and took longer to answer.</td></tr>
+      <tr><th>Qwen3.8-Flash-Next</th><td>An open preview of the design behind the Qwen4 family, for computers with more memory.</td></tr>
+      <tr><th>Gemma 4 26B-A4B</th><td>An open-weight alternative for text and images.</td></tr>
+      <tr><th>gpt-oss-20b</th><td>An open-weight alternative for text and reasoning.</td></tr>
+      <tr><th>Qwen4-Max</th><td>Alibaba’s flagship model is available only as a service. The downloadable Qwen4 is a different version.</td></tr>
+      <tr><th>GPT-6.2 Astra, Claude Fable 5.2, Gemini 4 Neon</th><td>Leading paid services you can use for the same tasks to compare quality and decide whether you need to run a model on your own computer.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div></section>
+
+<!-- ========== KEY QUESTIONS ========== -->
+<section id="importantes"><div class="wrap">
+  <p class="kicker">Key questions</p>
+  <h2>Three questions before you download</h2>
+
+  <div class="questao">
+  <h3 class="q-tit"><span>1</span>What do 35B, 3B, and 37 GB mean?</h3>
+  <p class="sub">B stands for billions of parameters. Parameters are adjustable values that store what the model learned.</p>
+  <div class="duas">
+    <div class="bloco">
+      <h3>What each number means</h3>
+      <ul class="lista sim">
+        <li><div><strong>35B</strong><span>The model’s core has 35 billion parameters.</span></div></li>
+        <li><div><strong>3B</strong><span>About 3 billion parameters are active for each word the model generates. That helps it respond faster than its full size might suggest.</span></div></li>
+        <li><div><strong>37 GB</strong><span>The download size of the compressed version (Q4_K_M) in Ollama.</span></div></li>
+      </ul>
+    </div>
+    <div class="bloco">
+      <h3>What else uses memory?</h3>
+      <p>Alongside its core, Qwen4 has a lookup table with 20 billion parameters that looks up word sequences and a 2-billion-parameter component that suggests several words at once.</p>
+      <p class="medido">While the model runs, memory use includes the model, the conversation history, and the program that runs it. The download size measures how much disk space the file takes up.</p>
+    </div>
+  </div>
+  <p class="analogia"><b>Think of a kitchen with 35 cooks.</b> Only 3 work on any given dish, so it comes out quickly, and the building still has to fit the whole kitchen.</p>
+  </div>
+
+  <div class="questao">
+  <h3 class="q-tit"><span>2</span>Can my computer handle a million tokens?</h3>
+  <p class="sub">The model is advertised as able to handle about 1 million tokens, or pieces of words, at once. How many you can use on your computer depends on your available memory.</p>
+  <div class="duas">
+    <div class="bloco">
+      <h3>In practice</h3>
+      <p>Start with 4,096 or 8,192 tokens. The longer the conversation, the more memory it takes. What you can use depends on your memory, the version of the program, and how long you’re willing to wait for a response.</p>
+    </div>
+    <div class="bloco">
+      <h3>If you run low on memory</h3>
+      <p>Lower the context limit and close other programs. If your computer keeps using disk space as extra memory, choose a more compressed version or a different model.</p>
+    </div>
+  </div>
+  <p class="analogia"><b>Think of a truck that can carry 1,000 boxes.</b> If your garage has room for 100, that’s how many you can store.</p>
+  </div>
+
+  <div class="questao">
+  <h3 class="q-tit"><span>3</span>What about community versions that don’t refuse requests?</h3>
+  <p class="sub">The Apache 2.0 license lets people adapt the weights. Some third-party versions change how the model handles refusals. These versions come from different creators and can vary in quality.</p>
+  <div class="duas">
+    <div class="bloco">
+      <h3>What the kit uses</h3>
+      <p>The setup instructions use the official model in the compressed Q4_K_M version.</p>
+    </div>
+    <div class="bloco">
+      <h3>If you want to test another version</h3>
+      <p>Use the same four tasks and record where the file came from and how it was compressed. Compare versions that use the same compression.</p>
+    </div>
+  </div>
+  <p class="analogia"><b>Think of a replacement part.</b> A part from another manufacturer may fit. Check where it came from before installing it.</p>
+  </div>
+</div></section>
+
+<!-- ========== BEFORE YOU INSTALL ========== -->
+<section id="precisa"><div class="wrap">
+  <p class="kicker">Before you install</p>
+  <h2>What you need and what to expect from the kit</h2>
+  <div class="duas">
+    <div class="bloco">
+      <h3>What you need</h3>
+      <ul class="lista sim">
+        <li><div><strong>Memory and disk space.</strong><span>At least 45 GB of free disk space, preferably on an SSD, for the model and some room to spare. Check the <a href="#maquina">memory guide</a> for RAM requirements.</span></div></li>
+        <li><div><strong>Claude Code or Codex for the easiest setup.</strong><span>These AI assistants can work with files and run programs on your computer with your permission.</span></div></li>
+        <li><div><strong>Python 3 for the kit.</strong><span>The kit is written in Python and works with local files only. If Python is missing, your AI can install it with your permission.</span></div></li>
+        <li><div><strong>The kit and model are free.</strong><span>You cover the cost of your own equipment and electricity.</span></div></li>
+      </ul>
+    </div>
+    <div class="bloco">
+      <h3>What depends on your setup and tasks</h3>
+      <ul class="lista">
+        <li><div><strong>Whether Qwen4 runs on your computer.</strong><span>The ranges are estimates. Actual memory use depends on the program and the length of the conversation.</span></div></li>
+        <li><div><strong>How it performs on your machine.</strong><span>The charts show results published by others. Run the test to get numbers for your own computer.</span></div></li>
+        <li><div><strong>Whether Qwen4 is the right choice for you.</strong><span>Qwen3.8-27B got more tasks right in Plotly’s test. Compare the models on your own tasks.</span></div></li>
+        <li><div><strong>Image and video support.</strong><span>The model accepts text, images, and video. Support depends on the program you use. The recommended version in Ollama lists support for text and images.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- ========== IN PRACTICE ========== -->
+<section id="comecar"><div class="wrap"><div class="col">
+  <p class="kicker">In practice</p>
+  <h2>Paste this request into your AI to get started</h2>
+  <ol class="tres">
+    <li><p>Open <a href="https://claude.com/product/claude-code" target="_blank" rel="noopener">Claude Code</a> or <a href="https://developers.openai.com/codex" target="_blank" rel="noopener">Codex</a> in a folder of your choice.</p></li>
+    <li><p>Paste the request. The AI checks your computer’s memory and tells you in plain language whether Qwen4 is worth trying.</p></li>
+    <li><p>Approve the steps that make sense to you. Then run the four tasks with your AI and compare the results.</p></li>
+  </ol>
+  <div class="pedido">
+    <div class="pedido-barra">
+      <p>Copy the text below and let your AI handle the technical instructions.</p>
+      <button class="btn" id="copiar" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span id="copiarTxt">Copy the request</span></button>
+    </div>
+<pre id="pedidoTxt">Read the repository at https://github.com/inematds/qwen4-sem, including the README, PLAYBOOK.md, and the tools folder (named ferramentas). Check my computer’s RAM, graphics card memory, and free disk space. Use the table in the README to tell me in plain language whether to try Qwen4-35B-A3B or a smaller model. Wait for my approval before installing or changing anything. Once I approve, install the recommended program, download the model, set the context limit to 4,096 tokens, and run a quick test. Then run the four kit tasks with me, three times each. Record accuracy, peak memory use, and elapsed time on the results sheet, and explain the results. When finished, unload the model from memory.</pre>
+  </div>
+  <span class="vh" id="aviso" role="status" aria-live="polite"></span>
+  <div class="cartoes3">
+    <div class="bloco"><h3>Want to learn about it without installing?</h3><p class="mut">Watch the <a href="#video">videos</a> and see the <a href="#prova">test results</a> on this page.</p></div>
+    <div class="bloco"><h3>Where do I download it?</h3><p class="mut">The kit is a folder with data and a small program in the <a href="https://github.com/inematds/qwen4-sem" target="_blank" rel="noopener">github.com/inematds/qwen4-sem</a> repository. Get the model from Ollama or Hugging Face by following the README.</p></div>
+    <div class="bloco"><h3>Where are the technical details?</h3><p class="mut">The commands, the program that runs the model, the results sheet, and the tests are in the <a href="https://github.com/inematds/qwen4-sem/blob/main/README.en.md#technical-installation" target="_blank" rel="noopener">README</a>. To set up the test from scratch, see the <a href="https://github.com/inematds/qwen4-sem/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">playbook (in Portuguese)</a>.</p></div>
+  </div>
+</div></div></section>
+
+<!-- ========== VIDEOS ========== -->
+<section id="video"><div class="wrap">
+  <p class="kicker">Videos</p>
+  <h2>Watch the Qwen4 overview (in Portuguese)</h2>
+  <div class="video16">
+    <iframe src="https://www.youtube-nocookie.com/embed/JJmogs5jDwo" title="Can your computer handle 37 GB? Qwen4 memory needs and AI model comparisons" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  </div>
+  <div class="videos">
+    <figure class="short"><a href="https://www.youtube.com/shorts/2wg2SMrQrLo" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/2wg2SMrQrLo/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true">▶</span><span class="vh">Watch the short video on YouTube</span></a><figcaption>The short version (in Portuguese)</figcaption></figure>
+  </div>
+</div></section>
+
+<!-- ========== MEASURED ========== -->
+<section id="prova"><div class="wrap">
+  <p class="kicker">Measured</p>
+  <h2>Qwen4 ran fastest in the data test and ranked lower on accuracy</h2>
+  <p class="sub">These results come from tests published by others and were checked on 9 December 2026.</p>
+  <div class="numeros">
+    <div class="numero"><b>34 out of 43</b><span>data analysis tasks completed correctly in Plotly’s test, where the model ran on a hosted service.</span></div>
+    <div class="numero"><b>15 s</b><span>was the typical time per task, the fastest in the group. Qwen3.8-27B got 38 right and took 53 s per task.</span></div>
+    <div class="numero"><b>25</b><span>points on the Artificial Analysis Intelligence Index. Claude Fable 5.2 scored 65 and Mistral Large 4 scored 26.</span></div>
+    <div class="numero"><b>37 GB</b><span>is the download size of the compressed Q4_K_M version in Ollama.</span></div>
+  </div>
+
+  <div class="duas">
+    <div class="bloco">
+      <h3>Correct answers on 43 Plotly data analysis tasks</h3>
+      <ul class="grafico">
+        <li><span>Tencent Hy4 flash</span><b>39/43</b><div class="trilho"><i style="--w:90.70%"></i></div></li>
+        <li><span>Qwen3.8-27B</span><b>38/43</b><div class="trilho"><i style="--w:88.37%"></i></div></li>
+        <li><span>GPT-6 Luna</span><b>38/43</b><div class="trilho"><i style="--w:88.37%"></i></div></li>
+        <li><span>Qwen4-Max</span><b>35/43</b><div class="trilho"><i style="--w:81.40%"></i></div></li>
+        <li class="destaque"><span>Qwen4-35B-A3B</span><b>34/43</b><div class="trilho"><i style="--w:79.07%"></i></div></li>
+      </ul>
+      <p class="mut" style="margin-top:14px">Plotly found that the number of correct answers varied by up to three across repeat runs. Times and costs are for the service used in the test. <a href="https://plotly.com/blog/qwen4-35b-a3b-plotly-data-analytics-bench/" target="_blank" rel="noopener">Results and test method</a>.</p>
+    </div>
+    <div class="bloco">
+      <h3>Artificial Analysis Intelligence Index</h3>
+      <ul class="grafico">
+        <li><span>Claude Fable 5.2 (max)</span><b>65</b><div class="trilho"><i style="--w:65%"></i></div></li>
+        <li><span>GPT-6.2 Astra (max)</span><b>62</b><div class="trilho"><i style="--w:62%"></i></div></li>
+        <li><span>Gemini 4 Neon (xhigh)</span><b>62</b><div class="trilho"><i style="--w:62%"></i></div></li>
+        <li><span>Qwen4-Max</span><b>43</b><div class="trilho"><i style="--w:43%"></i></div></li>
+        <li><span>Mistral Large 4 (high)</span><b>26</b><div class="trilho"><i style="--w:26%"></i></div></li>
+        <li class="destaque"><span>Qwen4-35B-A3B (xhigh)</span><b>25</b><div class="trilho"><i style="--w:25%"></i></div></li>
+        <li><span>Inkling 2 Mini</span><b>20</b><div class="trilho"><i style="--w:20%"></i></div></li>
+      </ul>
+      <p class="mut" style="margin-top:14px">The index combines several tests into a score on its own scale. Parentheses show the reported effort setting. The list includes open-weight models and paid services. <a href="https://artificialanalysis.ai/models/releases" target="_blank" rel="noopener">Results and test method</a>.</p>
+    </div>
+  </div>
+
+  <div class="tabela-wrap">
+  <table class="tabela">
+    <thead><tr><th>Model (Plotly)</th><th>Correct answers</th><th>Typical time</th><th>Cost per run</th></tr></thead>
+    <tbody>
+      <tr><th>Qwen4-35B-A3B</th><td>34/43</td><td>15 s</td><td>US$ 0.15</td></tr>
+      <tr><th>Qwen4-Max</th><td>35/43</td><td>40 s</td><td>US$ 2.29</td></tr>
+      <tr><th>Qwen3.8-27B</th><td>38/43</td><td>53 s</td><td>US$ 1.71</td></tr>
+      <tr><th>Tencent Hy4 flash</th><td>39/43</td><td>29 s</td><td>US$ 0.13</td></tr>
+      <tr><th>GPT-6 Luna</th><td>38/43</td><td>18 s</td><td>US$ 0.13</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <details class="mais">
+    <summary>All official sources</summary>
+    <ul class="fontes">
+      <li><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B" target="_blank" rel="noopener">Qwen Team · Qwen4-35B-A3B model card</a></li>
+      <li><a href="https://docs.qwencloud.com/changelog/models" target="_blank" rel="noopener">Alibaba · Qwen4-Max</a></li>
+      <li><a href="https://ollama.com/library/qwen4/tags" target="_blank" rel="noopener">Ollama · Qwen4 versions</a></li>
+      <li><a href="https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF" target="_blank" rel="noopener">llama.cpp · GGUF distribution</a></li>
+      <li><a href="https://unsloth.ai/docs/models/qwen4" target="_blank" rel="noopener">Unsloth · Qwen4 setup</a></li>
+      <li><a href="https://huggingface.co/Qwen/Qwen3.8-27B" target="_blank" rel="noopener">Qwen · Qwen3.8-27B</a></li>
+      <li><a href="https://huggingface.co/Qwen/Qwen3.8-Flash-Next" target="_blank" rel="noopener">Qwen · Qwen3.8-Flash-Next</a></li>
+      <li><a href="https://huggingface.co/google/gemma-4-26b-A4b" target="_blank" rel="noopener">Google · Gemma 4 26B-A4B</a></li>
+      <li><a href="https://huggingface.co/openai/gpt-oss-20b" target="_blank" rel="noopener">OpenAI · gpt-oss-20b</a></li>
+      <li><a href="https://openai.com/index/introducing-gpt-6-2-astra-sol/" target="_blank" rel="noopener">OpenAI · GPT-6.2 Astra and Sol</a></li>
+      <li><a href="https://www.anthropic.com/claude-fable-and-mythos-5-2" target="_blank" rel="noopener">Anthropic · Claude Fable 5.2</a></li>
+      <li><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/" target="_blank" rel="noopener">Google · Gemini 4 Neon</a></li>
+      <li><a href="https://huggingface.co/Qwen/Qwen3.6-35B-A3B" target="_blank" rel="noopener">Qwen Team · Qwen3.6-35B-A3B</a></li>
+      <li><a href="https://huggingface.co/tencent/Hy4-flash-base" target="_blank" rel="noopener">Tencent · Hy4 flash weights</a></li>
+      <li><a href="https://huggingface.co/thinkingmachines/Inkling-2-Mini" target="_blank" rel="noopener">Thinking Machines · Inkling 2 Mini weights</a></li>
+      <li><a href="https://mistral.ai/news/mistral-large-4-oss/" target="_blank" rel="noopener">Mistral · Large 4 weights release</a></li>
+      <li><a href="https://plotly.com/blog/qwen4-35b-a3b-plotly-data-analytics-bench/" target="_blank" rel="noopener">Plotly · DataAnalyticsBench</a></li>
+      <li><a href="https://artificialanalysis.ai/models/releases" target="_blank" rel="noopener">Artificial Analysis · results by model</a></li>
+    </ul>
+  </details>
+</div></section>
+
+<!-- ========== QUESTIONS ========== -->
+<section id="perguntas"><div class="wrap"><div class="col">
+  <p class="kicker">Questions</p>
+  <h2>Questions before you get started</h2>
+  <div class="faq">
+    <details><summary>Do I need to know how to code?</summary><p>No. Paste the request into your AI and tell it which steps you approve. It handles the technical work and explains what it did.</p></details>
+    <details><summary>Does it cost anything?</summary><p>The kit and model are free. If you use Claude Code or Codex, they run under your subscription. You cover your own electricity and equipment.</p></details>
+    <details><summary>Do I need an internet connection?</summary><p>You only need it to download the program and the model. Then you can run the test offline.</p></details>
+    <details><summary>Does my text leave my computer?</summary><p>When the model runs on your computer, your requests stay there. If you compare it with a paid service, use made-up examples with no real data.</p></details>
+    <details><summary>Has the kit already tested Qwen4 on my machine?</summary><p>No. The kit’s program works without the model. The charts show published results, and the memory guide helps you plan your own test.</p></details>
+    <details><summary>Does it work on Mac and Windows?</summary><p>Yes, with a compatible program such as Ollama. On a Mac with an Apple chip, memory is shared. On Windows and Linux computers with a dedicated graphics card, count the two types of memory separately.</p></details>
+  </div>
+</div></div></section>
+
+<!-- ========== CLOSING ========== -->
+<section class="fecho"><div class="wrap">
+  <h2>What task would you try with Qwen4 before switching models?</h2>
+  <p>Get the Qwen4 Sem kit free at <a href="https://inema.club" target="_blank" rel="noopener">inema.club</a>, right on the internet.</p>
+  <div class="cta"><a class="btn" href="#comecar">Copy the request and get started</a></div>
+  <p class="tresv"><a href="https://github.com/inematds/qwen4-sem/blob/main/README.en.md#technical-installation" target="_blank" rel="noopener">Technical installation</a><a href="https://github.com/inematds/qwen4-sem/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">Build from scratch (playbook) (in Portuguese)</a><a href="https://github.com/inematds/qwen4-sem" target="_blank" rel="noopener">The kit on GitHub</a></p>
+</div></section>
+
 </main>
-<footer><div class="wrap"><p>What task would you use to compare Qwen4 before switching models? The kit is available free online at INEMA.CLUB.</p><a href="https://inema.club/">INEMA.CLUB</a></div></footer>
+
+<footer><div class="wrap">
+  <nav aria-label="Footer">
+    <span>Qwen4 Sem · an INEMA kit</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/qwen4-sem" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Light theme</button>
+</div></footer>
+
 <script>
-const buttons = [...document.querySelectorAll('[data-hw]')];
-function choose(selected) {
-  for (const button of buttons) {
-    const active = button === selected;
-    button.setAttribute('aria-pressed', String(active));
-    document.getElementById(button.getAttribute('aria-controls')).hidden = !active;
+/* Interface text (translate in the en/ and es/ versions) */
+var T={temaClaro:'Light theme',temaEscuro:'Dark theme',copiado:'Copied',avisoCopiado:'Request copied.',selecione:'Select the text and copy it'};
+(function(){
+  var K='qwen4-sem-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? T.temaEscuro : T.temaClaro; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent=T.copiado; av.textContent=T.avisoCopiado; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent=T.selecione; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
   }
-}
-for (const button of buttons) button.addEventListener('click', () => choose(button));
-choose(buttons[0]);
-document.querySelector('#copy').addEventListener('click', async (event) => {
-  const button = event.currentTarget;
-  const prompt = document.querySelector('#prompt');
-  const status = document.querySelector('#status');
-  try {
-    await navigator.clipboard.writeText(prompt.textContent);
-    status.textContent = button.dataset.ok;
-  } catch {
-    const range = document.createRange();
-    range.selectNodeContents(prompt);
-    getSelection().removeAllRanges();
-    getSelection().addRange(range);
-    status.textContent = button.dataset.error;
-  }
-});
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);
+    }else{ falhou(); }
+  });
+
+  /* Memory selection: show one panel at a time */
+  var bts=[].slice.call(document.querySelectorAll('[data-hw]'));
+  bts.forEach(function(x){ x.addEventListener('click',function(){
+    bts.forEach(function(y){ var on=y===x; y.setAttribute('aria-pressed',String(on));
+      document.getElementById(y.getAttribute('aria-controls')).hidden=!on; });
+  }); });
+})();
 </script>
 </body>
 </html>
