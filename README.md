@@ -39,6 +39,22 @@ O Qwen4-35B-A3B da Alibaba tem pesos públicos sob Apache 2.0 e aceita texto, im
 
 As faixas orientam a escolha. São estimativas de configuração. Os **37 GB** são o tamanho do download Q4_K_M listado pelo Ollama. O modelo usa 35 bilhões de parâmetros no núcleo, com cerca de 3 bilhões ativos por token, além de 20 bilhões na tabela de n-gramas e 2 bilhões no módulo MTP, usado para propor vários tokens. O contexto anunciado chega a cerca de 1 milhão de tokens. Inicie com 4.096 ou 8.192. Windows e Linux usam RAM e VRAM separadas em placas dedicadas. No Apple Silicon a memória é compartilhada.
 
+## O que vem no kit
+
+Este kit serve para você saber se vale baixar o Qwen4 no seu computador e testar, com tarefas iguais, se ele acerta o que você precisa. Para isso, você recebe:
+
+**As peças principais**
+
+- **[Tabela da máquina](README.md)**: mostra, pela memória do computador, se vale tentar o Qwen4 ou começar por um modelo menor.
+- **[Pedido pronto para a sua IA](README.md)**: pede à IA que confira a máquina, espere o seu sim para instalar e faça o ensaio com você.
+- **[Quatro tarefas de teste](exemplos/casos.json)**: testa planilha, leitura de fonte, código e imagem, com a resposta certa ou o que conferir; a imagem é você quem fornece.
+- **[Ficha do ensaio](ferramentas/kit.py)**: cria uma tabela com três rodadas por tarefa, para você anotar acerto, memória e velocidade.
+
+**O que vem junto**
+
+- **[Números para comparar](dados/comparativos.json)**: reúne resultados publicados do Qwen4 e de outros modelos, com a fonte, e o programa os entrega em tabela.
+- **[Playbook do ensaio](PLAYBOOK.md)**: explica o ensaio em seis passos, de baixar o kit a comparar os resultados.
+
 ## Instalação técnica
 
 1. Instale uma versão atual do [Ollama](https://ollama.com/download) compatível com Qwen4. Tenha pelo menos 45 GB livres no SSD para o pacote abaixo e espaço de manobra.

@@ -39,6 +39,22 @@ El Qwen4-35B-A3B de Alibaba tiene pesos públicos bajo la licencia Apache 2.0 y 
 
 Estos rangos son estimaciones que orientan la elección de la configuración. Los **37 GB** corresponden al tamaño de descarga de Q4_K_M que indica Ollama. El modelo usa 35.000 millones de parámetros en el núcleo, con alrededor de 3.000 millones activos por token, además de 20.000 millones en la tabla de n-gramas y 2.000 millones en el módulo MTP, que se usa para proponer varios tokens. El contexto anunciado alcanza aproximadamente un millón de tokens. Empieza con 4.096 u 8.192. En Windows y Linux, los equipos con tarjetas gráficas dedicadas usan RAM y VRAM separadas. En Apple Silicon, la memoria es compartida.
 
+## Qué incluye el kit
+
+Este kit te ayuda a saber si vale la pena descargar Qwen4 en tu computadora y a probar, con las mismas tareas, si acierta en lo que necesitas. Para eso, recibes lo siguiente:
+
+**Las piezas principales**
+
+- **[Tabla de memoria](README.es.md)**: te dice, según la memoria de tu computadora, si vale la pena probar Qwen4 o empezar con un modelo más pequeño.
+- **[Instrucción lista para tu IA](README.es.md)**: le pide a la IA que revise tu computadora, espere tu permiso para instalar y haga la prueba contigo.
+- **[Cuatro tareas de prueba](exemplos/casos.json)**: pone a prueba hoja de cálculo, verificación de un dato, código e imagen, con la respuesta correcta o lo que debes revisar; la imagen la aportas tú.
+- **[Ficha de la prueba](ferramentas/kit.py)**: crea una tabla con tres rondas por tarea, para que anotes aciertos, memoria y tiempo.
+
+**Qué más incluye**
+
+- **[Cifras para comparar](dados/comparativos.json)**: reúne resultados publicados de Qwen4 y de otros modelos, con su fuente, y el programa te los entrega en una tabla.
+- **[Guía de la prueba (en portugués)](PLAYBOOK.md)**: explica la prueba en seis pasos, desde descargar el kit hasta comparar los resultados.
+
 ## Instalación técnica
 
 1. Instala una versión actual de [Ollama](https://ollama.com/download) compatible con Qwen4. Deja al menos 45 GB libres en el SSD para el paquete y para tener margen.

@@ -39,6 +39,22 @@ Alibaba's Qwen4-35B-A3B has publicly available weights under Apache 2.0, and its
 
 These ranges are estimates to help you choose a setup. The **37 GB** figure is the download size Ollama lists for Q4_K_M. The model has 35 billion parameters in its core, with about 3 billion active per token. It also has 20 billion parameters in the n-gram table and 2 billion in the MTP module, which proposes multiple tokens. The advertised context window is about 1 million tokens. Start with 4,096 or 8,192. On Windows and Linux, dedicated GPUs have VRAM separate from system RAM. Apple Silicon uses shared memory.
 
+## What’s in the kit
+
+This kit helps you decide whether Qwen4 is worth downloading to your computer and test, using the same tasks each time, whether it gets right what you need. Here’s what you get:
+
+**The main pieces**
+
+- **[Memory guide](README.en.md)**: shows, based on your computer's memory, whether to try Qwen4 or start with a smaller model.
+- **[Ready-made prompt for your AI](README.en.md)**: asks the AI to check your computer, wait for your permission to install, and run the hands-on test with you.
+- **[Four test tasks](exemplos/casos.json)**: tests a spreadsheet, fact-checking, code, and an image, with the expected answer or what to check; you provide the image.
+- **[Results sheet](ferramentas/kit.py)**: creates a table with three runs per task, so you can record accuracy, memory use, and time.
+
+**What else is included**
+
+- **[Numbers to compare](dados/comparativos.json)**: gathers published results for Qwen4 and other models, with sources, and the program delivers them in a table.
+- **[Test playbook (in Portuguese)](PLAYBOOK.md)**: explains the hands-on test in six steps, from downloading the kit to comparing the results.
+
 ## Technical installation
 
 1. Install a current version of [Ollama](https://ollama.com/download) that supports Qwen4. Keep at least 45 GB free on your SSD for the package below and some extra working space.
