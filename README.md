@@ -39,6 +39,13 @@ O Qwen4-35B-A3B da Alibaba tem pesos públicos sob Apache 2.0 e aceita texto, im
 
 As faixas orientam a escolha. São estimativas de configuração. Os **37 GB** são o tamanho do download Q4_K_M listado pelo Ollama. O modelo usa 35 bilhões de parâmetros no núcleo, com cerca de 3 bilhões ativos por token, além de 20 bilhões na tabela de n-gramas e 2 bilhões no módulo MTP, usado para propor vários tokens. O contexto anunciado chega a cerca de 1 milhão de tokens. Inicie com 4.096 ou 8.192. Windows e Linux usam RAM e VRAM separadas em placas dedicadas. No Apple Silicon a memória é compartilhada.
 
+## Quanto custa
+
+O guia, o kit e o modelo são gratuitos, e rodar o modelo no seu computador não tem cobrança por uso. Você arca com a máquina e a energia. Se pedir ajuda ao Claude Code ou ao Codex, gasta o limite do seu plano: confira o preço no site oficial. Dá para fazer tudo à mão.
+
+- **🧠 IA:** O Claude Code ou o Codex lê o kit, confere sua máquina, instala com o seu sim e acompanha o ensaio. Isso gasta o limite do seu plano.
+- **⚙️ Programa, sem IA:** O kit em Python mostra as tarefas, cria a ficha e exporta em tabela os resultados já publicados. O modelo baixado também roda na sua máquina, sem gastar o plano.
+
 ## O que vem no kit
 
 Este kit serve para você saber se vale baixar o Qwen4 no seu computador e testar, com tarefas iguais, se ele acerta o que você precisa. Para isso, você recebe:
